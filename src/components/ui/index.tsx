@@ -11,7 +11,7 @@ export function cn(...c: (string | false | null | undefined)[]) {
 /* ---------------- Button ---------------- */
 type BtnVariant = "primary" | "soft" | "ghost" | "danger" | "white";
 const btnStyles: Record<BtnVariant, string> = {
-  primary: "bg-ink text-cream hover:bg-[#2b2938] shadow-soft",
+  primary: "bg-[#CFC5F3] text-ink hover:bg-[#C3B7EE] shadow-soft",
   soft: "bg-lavender text-ink hover:bg-[#d1c9f3]",
   ghost: "bg-transparent text-ink-soft hover:bg-lavender-soft hover:text-ink",
   danger: "bg-pink text-[#9c3d66] hover:bg-[#f3cbdc]",

@@ -35,7 +35,7 @@ function AddRow({ placeholder, onAdd }: { placeholder: string; onAdd: (t: string
     >
       <Plus size={16} className="text-ink-faint" />
       <input value={t} maxLength={140} onChange={(e) => setT(e.target.value)} placeholder={placeholder} aria-label={placeholder} className="h-9 flex-1 bg-transparent text-[15px] outline-none placeholder:text-ink-faint" />
-      {t.trim() && <button type="submit" className="rounded-full bg-ink px-3 py-1 text-xs font-bold text-cream cursor-pointer">Add</button>}
+      {t.trim() && <button type="submit" className="rounded-full bg-lavender px-3 py-1 text-xs font-bold text-ink cursor-pointer">Add</button>}
     </form>
   );
 }

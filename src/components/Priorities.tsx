@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Plus, Star as StarIcon, X } from "lucide-react";
+import { Plus, X } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { celebrateTap } from "@/lib/haptics";
 import { CheckCircle, cn } from "./ui";
@@ -30,10 +30,7 @@ export function Priorities({ date }: { date: string }) {
   return (
     <div className="rounded-[22px] bg-white p-5 shadow-soft">
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="flex items-center gap-2 text-lg font-semibold">
-          <span className="grid h-8 w-8 place-items-center rounded-xl bg-butter"><StarIcon size={16} className="text-[#b8891a]" /></span>
-          Today&apos;s priorities
-        </h2>
+        <h2 className="text-lg font-semibold">Top 3 priorities</h2>
         <span className="text-xs font-bold text-ink-faint">{list.length}/{MAX_PRIORITIES}</span>
       </div>
       <ul className="space-y-2">
@@ -82,12 +79,12 @@ export function Priorities({ date }: { date: string }) {
               aria-label="New priority"
               maxLength={160}
             />
-            {text.trim() && <button type="submit" className="rounded-full bg-ink px-3 py-1 text-xs font-bold text-cream cursor-pointer">Add</button>}
+            {text.trim() && <button type="submit" className="rounded-full bg-lavender px-3 py-1 text-xs font-bold text-ink cursor-pointer">Add</button>}
           </div>
           {error && <p role="alert" className="mt-1.5 text-xs font-semibold text-[#c25584]">{error}</p>}
         </form>
       ) : (
-        <p className="mt-3 text-center text-xs font-semibold text-ink-faint">Three priorities is the sweet spot. Focus is a superpower ✨</p>
+        <p className="mt-3 text-center text-xs font-semibold text-ink-faint">Three is the sweet spot ✨</p>
       )}
     </div>
   );

@@ -10,7 +10,6 @@ import { Onboarding } from "./Onboarding";
 import { AuthScreen } from "./AuthScreen";
 import { Button, cn } from "./ui";
 import { Toasts } from "./Toasts";
-import { QUOTES, hashString } from "@/lib/meta";
 
 export const NAV = [
   { href: "/", label: "Home", icon: Home },
@@ -57,15 +56,13 @@ function ErrorScreen() {
 }
 
 export function AppShell({ children }: { children: React.ReactNode }) {
-  const { status, data, today } = useStore();
+  const { status, data } = useStore();
   const pathname = normalize(usePathname());
 
   if (status === "loading") return <Splash />;
   if (status === "auth") return <><AuthScreen /><Toasts /></>;
   if (status === "error") return <ErrorScreen />;
   if (!data.profile?.onboarded) return <><Onboarding /><Toasts /></>;
-
-  const quote = QUOTES[hashString(today) % QUOTES.length];
 
   return (
     <div className="min-h-dvh">
@@ -103,10 +100,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Flower2 size={18} /> My garden
             </Link>
           )}
-        </div>
-        <div className="mt-auto rounded-[22px] bg-butter-soft p-4">
-          <Bloomie size={54} mood="wave" />
-          <p className="mt-2 font-display text-[15px] leading-snug">&ldquo;{quote}&rdquo;</p>
         </div>
       </aside>
 

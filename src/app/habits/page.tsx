@@ -6,14 +6,14 @@ import { Flame, Plus, SlidersHorizontal, Zap } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { CATEGORIES, habitIcon } from "@/lib/meta";
 import { lastNDays, WEEKDAY_LETTER, weekdayOf } from "@/lib/date";
-import { frequencyLabel, isScheduled, streakOf, weeklyRate } from "@/lib/stats";
-import type { Habit, HabitCategory } from "@/lib/types";
+import { frequencyLabel, isScheduled, streakOf } from "@/lib/stats";
+import type { Habit } from "@/lib/types";
 import { HabitDetail } from "@/components/HabitDetail";
 import { HabitForm } from "@/components/HabitForm";
 import { Seedling } from "@/components/illustrations";
-import { Button, Chip, EmptyState, PageHeader, ProgressBar, cn } from "@/components/ui";
+import { Button, EmptyState, PageHeader, cn } from "@/components/ui";
 
-type Filter = "active" | "paused" | "all";
+type Filter = "active" | "paused";
 
 export default function HabitsPage() {
   const { data, actions, today, toast } = useStore();
@@ -23,17 +23,14 @@ export default function HabitsPage() {
   const [preset, setPreset] = useState<{ name: string } | undefined>();
   const [open, setOpen] = useState<Habit | null>(null);
   const [filter, setFilter] = useState<Filter>("active");
-  const [cat, setCat] = useState<HabitCategory | "any">("any");
 
   const list = useMemo(
     () =>
       data.habits
-        .filter((h) => (filter === "all" ? true : filter === "paused" ? h.paused : !h.paused))
-        .filter((h) => cat === "any" || h.category === cat)
+        .filter((h) => (filter === "paused" ? h.paused : !h.paused))
         .sort((a, b) => a.position - b.position),
-    [data.habits, filter, cat],
+    [data.habits, filter],
   );
-  const usedCats = Array.from(new Set(data.habits.map((h) => h.category)));
   const week = lastNDays(7, today);
 
   const quickAdd = (e: React.FormEvent) => {
@@ -78,19 +75,14 @@ export default function HabitsPage() {
         </div>
         {quickError && <p role="alert" className="mt-1.5 pl-4 text-xs font-semibold text-[#c25584]">{quickError}</p>}
       </form>
-      <p className="mb-6 pl-4 text-xs text-ink-faint">Press enter to plant it instantly — add details whenever you like.</p>
+      <div className="mb-6" />
 
-      {data.habits.length > 0 && (
-        <div className="no-scrollbar -mx-5 mb-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0">
-          {(["active", "paused", "all"] as Filter[]).map((f) => (
-            <Chip key={f} active={filter === f} onClick={() => setFilter(f)} className="shrink-0 capitalize">
-              {f} {f === "paused" ? `(${data.habits.filter((h) => h.paused).length})` : ""}
-            </Chip>
-          ))}
-          <span className="mx-1 w-px shrink-0 bg-line" />
-          <Chip active={cat === "any"} onClick={() => setCat("any")} className="shrink-0">All categories</Chip>
-          {usedCats.map((c) => (
-            <Chip key={c} active={cat === c} color={CATEGORIES[c].chip} onClick={() => setCat(c)} className="shrink-0">{CATEGORIES[c].label}</Chip>
+      {data.habits.some((h) => h.paused) && (
+        <div className="mb-5 inline-grid grid-cols-2 rounded-full bg-lavender-soft p-1">
+          {(["active", "paused"] as Filter[]).map((f) => (
+            <button key={f} onClick={() => setFilter(f)} className={cn("rounded-full px-4 py-1.5 text-sm font-bold capitalize transition cursor-pointer", filter === f ? "bg-white shadow-soft" : "text-ink-soft")}>
+              {f}
+            </button>
           ))}
         </div>
       )}
@@ -98,14 +90,13 @@ export default function HabitsPage() {
       {data.habits.length === 0 ? (
         <EmptyState art={<Seedling size={120} />} title="Your habit garden is empty" message="Start with something tiny — so small it's almost silly. That's the secret!" action={<Button icon={Plus} onClick={() => setFormOpen(true)}>Plant a habit</Button>} />
       ) : list.length === 0 ? (
-        <EmptyState title={filter === "paused" ? "Nothing paused" : "No habits here"} message={filter === "paused" ? "All your habits are active. Nice!" : "Try another filter."} />
+        <EmptyState title={filter === "paused" ? "Nothing paused" : "Everything is paused"} message={filter === "paused" ? "All your habits are active. Nice!" : "Resume a habit whenever you're ready."} />
       ) : (
         <div className="grid gap-3 lg:grid-cols-2">
           {list.map((h, i) => {
             const c = CATEGORIES[h.category];
             const Icon = habitIcon(h.icon);
             const s = streakOf(h, data.completions, today);
-            const rate = weeklyRate(h, data.completions, today);
             return (
               <motion.button
                 key={h.id}
@@ -126,12 +117,10 @@ export default function HabitsPage() {
                     <span className="rounded-full bg-butter px-2.5 py-1 text-[11px] font-extrabold">Paused</span>
                   ) : s.value > 0 ? (
                     <span className="inline-flex items-center gap-1 rounded-full bg-butter-soft px-2.5 py-1 text-xs font-extrabold text-[#9a7413]"><Flame size={13} />{s.value}</span>
-                  ) : (
-                    <span className="rounded-full bg-mint-soft px-2.5 py-1 text-[11px] font-extrabold text-[#3d7a5c]">Fresh start</span>
-                  )}
+                  ) : null}
                 </div>
-                <div className="mt-4 flex items-end justify-between gap-4">
-                  <div className="flex gap-1.5" aria-label="Last 7 days">
+                <div className="mt-4">
+                  <div className="flex justify-between gap-1.5" aria-label="Last 7 days">
                     {week.map((d) => {
                       const comp = data.completions.find((x) => x.habitId === h.id && x.date === d);
                       const due = isScheduled(h, d);
@@ -146,10 +135,6 @@ export default function HabitsPage() {
                       );
                     })}
                   </div>
-                  <div className="w-24 text-right">
-                    <p className="text-xs font-bold text-ink-soft">{rate === null ? "—" : `${Math.round(rate * 100)}%`} this week</p>
-                    <ProgressBar value={rate ?? 0} className="mt-1.5" />
-                  </div>
                 </div>
               </motion.button>
             );
@@ -157,14 +142,13 @@ export default function HabitsPage() {
         </div>
       )}
 
-      <p className="mt-8 text-center text-sm text-ink-faint">Missed a day? That&apos;s okay. Every day is a fresh little seed 🌱</p>
 
       {/* mobile FAB */}
       <motion.button
         whileTap={{ scale: 0.9 }}
         onClick={() => { setPreset(undefined); setFormOpen(true); }}
         aria-label="New habit"
-        className="fixed bottom-24 right-5 z-20 grid h-14 w-14 place-items-center rounded-full bg-ink text-cream shadow-lift sm:hidden cursor-pointer"
+        className="fixed bottom-24 right-5 z-20 grid h-14 w-14 place-items-center rounded-full bg-[#CFC5F3] text-ink shadow-lift sm:hidden cursor-pointer"
       >
         <Plus size={24} />
       </motion.button>

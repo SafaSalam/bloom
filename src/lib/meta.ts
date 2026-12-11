@@ -25,18 +25,19 @@ export interface CategoryMeta {
   bg: string; // tailwind bg class for soft tint
   chip: string; // stronger tint
   dot: string; // hex for charts / garden
+  foil: string; // pastel hex for scratch cards
   icon: string;
 }
 
 export const CATEGORIES: Record<HabitCategory, CategoryMeta> = {
-  health: { label: "Health & Fitness", bg: "bg-mint-soft", chip: "bg-mint", dot: "#8fcfb0", icon: "dumbbell" },
-  learning: { label: "Learning", bg: "bg-lavender-soft", chip: "bg-lavender", dot: "#a99bd8", icon: "book" },
-  career: { label: "Career", bg: "bg-butter-soft", chip: "bg-butter", dot: "#f2cf6b", icon: "briefcase" },
-  business: { label: "Business", bg: "bg-pink-soft", chip: "bg-pink", dot: "#eaa5c4", icon: "store" },
-  personal: { label: "Personal Development", bg: "bg-lavender-soft", chip: "bg-lavender", dot: "#b9aee6", icon: "sprout" },
-  spirituality: { label: "Spirituality", bg: "bg-butter-soft", chip: "bg-butter", dot: "#f5d98c", icon: "feather" },
-  selfcare: { label: "Self-care", bg: "bg-pink-soft", chip: "bg-pink", dot: "#f2b8d0", icon: "heart" },
-  custom: { label: "Custom", bg: "bg-mint-soft", chip: "bg-mint", dot: "#a8dcc3", icon: "sparkles" },
+  health: { label: "Health & Fitness", bg: "bg-mint-soft", chip: "bg-mint", dot: "#8fcfb0", foil: "#D8EEE3", icon: "dumbbell" },
+  learning: { label: "Learning", bg: "bg-lavender-soft", chip: "bg-lavender", dot: "#a99bd8", foil: "#DCD6F7", icon: "book" },
+  career: { label: "Career", bg: "bg-butter-soft", chip: "bg-butter", dot: "#f2cf6b", foil: "#FFF0C2", icon: "briefcase" },
+  business: { label: "Business", bg: "bg-pink-soft", chip: "bg-pink", dot: "#eaa5c4", foil: "#F7DCE8", icon: "store" },
+  personal: { label: "Personal Development", bg: "bg-lavender-soft", chip: "bg-lavender", dot: "#b9aee6", foil: "#DCD6F7", icon: "sprout" },
+  spirituality: { label: "Spirituality", bg: "bg-butter-soft", chip: "bg-butter", dot: "#f5d98c", foil: "#FFF0C2", icon: "feather" },
+  selfcare: { label: "Self-care", bg: "bg-pink-soft", chip: "bg-pink", dot: "#f2b8d0", foil: "#F7DCE8", icon: "heart" },
+  custom: { label: "Custom", bg: "bg-mint-soft", chip: "bg-mint", dot: "#a8dcc3", foil: "#D8EEE3", icon: "sparkles" },
 };
 
 export const CATEGORY_KEYS = Object.keys(CATEGORIES) as HabitCategory[];
