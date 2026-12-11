@@ -1,0 +1,77 @@
+name: Bloom Android APK
+
+# Builds the Bloom web app, wraps it with Capacitor and publishes an
+# installable APK as a GitHub Release ("latest").
+on:
+  push:
+    branches: ["main", "claude/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bloom-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      # Optional: add these repository secrets to turn on cloud sync in the APK.
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Prepare Android SDK (preinstalled on the runner)
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          COMPILE_SDK=$(grep -oP 'compileSdkVersion = \K[0-9]+' android/variables.gradle)
+          "$SDKM" --install "platforms;android-${COMPILE_SDK}" || echo "platform will be resolved by Gradle"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build web app
+        run: npm run build
+
+      - name: Sync Capacitor
+        run: npx cap sync android
+
+      - name: Build APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+          cp app/build/outputs/apk/debug/app-debug.apk ../Bloom.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Bloom-apk
+          path: Bloom.apk
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: "Bloom 🌸 (latest Android build)"
+          target_commitish: ${{ github.sha }}
+          make_latest: true
+          body: |
+            Download **Bloom.apk** below on your Android phone, open it, and allow
+            "Install unknown apps" when asked. Built from ${{ github.sha }}.
+          files: Bloom.apk
