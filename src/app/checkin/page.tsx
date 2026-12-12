@@ -7,7 +7,8 @@ import { useStore } from "@/lib/store";
 import { MOODS } from "@/lib/meta";
 import { addDays, prettyDate } from "@/lib/date";
 import type { Reflection } from "@/lib/types";
-import { BloomLogo, Moon } from "@/components/illustrations";
+import { Moon } from "@/components/illustrations";
+import { Pip } from "@/components/Pip";
 import { Button, ConfirmSheet, EmptyState, Field, PageHeader, Textarea, cn } from "@/components/ui";
 
 const PROMPTS = [
@@ -103,7 +104,7 @@ export default function CheckinPage() {
         <aside>
           <h2 className="mb-3 text-lg font-semibold">Past reflections</h2>
           {past.length === 0 ? (
-            <EmptyState art={<BloomLogo size={56} />} title="Nothing here yet" message="Your reflections will gather here like little diary pages." />
+            <EmptyState art={<Pip size={64} mood="sleepy" />} title="Nothing here yet" message="Your reflections will gather here like little diary pages." />
           ) : (
             <ul className="space-y-3">
               <AnimatePresence initial={false}>

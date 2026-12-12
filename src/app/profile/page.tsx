@@ -95,7 +95,7 @@ export default function ProfilePage() {
         </Row>
         {p.remindersEnabled && perm !== "granted" && perm !== "unsupported" && (
           <div className="mb-3 flex items-center gap-3 rounded-2xl bg-sunken p-3 text-sm">
-            <p className="flex-1">{perm === "denied" ? "Notifications are blocked for Bloom. Allow them in your phone or browser settings." : "Allow notifications so Bloom can remind you."}</p>
+            <p className="flex-1">{perm === "denied" ? "Notifications are blocked for Waddle. Allow them in your phone or browser settings." : "Allow notifications so Bloom can remind you."}</p>
             {perm !== "denied" && <Button size="sm" onClick={askPermission}>Allow</Button>}
           </div>
         )}
@@ -133,7 +133,7 @@ export default function ProfilePage() {
         </Row>
       </section>
 
-      <p className={cn("pb-4 text-center text-sm text-ink-faint")}>Bloom · Small steps, little by little</p>
+      <p className={cn("pb-4 text-center text-sm text-ink-faint")}>Waddle · Small steps, every day</p>
 
       <ConfirmSheet
         open={confirmReset}

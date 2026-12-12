@@ -127,7 +127,7 @@ export function cloudPersistence(userId: string): Persistence {
       results.forEach((res, i) => {
         // Program tables arrive with migration 0002; tolerate a database that hasn't run it yet.
         if (res.error && tables[i].startsWith("program")) {
-          console.warn(`Bloom: table ${tables[i]} unavailable, run supabase/migrations/0002_programs.sql`);
+          console.warn(`Waddle: table ${tables[i]} unavailable, run supabase/migrations/0002_programs.sql`);
           return;
         }
         check(res.error);

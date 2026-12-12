@@ -10,7 +10,7 @@ const BEAK = "#F4A35C";
 const CHEEK = "#F6B7C8";
 
 /**
- * Pip, Bloom's penguin buddy. Round, a little sleepy-eyed, wears a scarf
+ * Pip, Waddle's penguin buddy. Round, a little sleepy-eyed, wears a scarf
  * in the brand lilac (or a program's tint).
  */
 export function Pip({ size = 96, mood = "happy", scarf = "#8C7CD6", className = "", bob = true }: { size?: number; mood?: PipMood; scarf?: string; className?: string; bob?: boolean }) {

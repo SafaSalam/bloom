@@ -4,7 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Smartphone } from "lucide-react";
 import { useStore } from "@/lib/store";
-import { BloomLogo } from "./illustrations";
+import { Pip } from "./Pip";
 import { Button, Field, Input, cn } from "./ui";
 
 export function AuthScreen() {
@@ -43,8 +43,8 @@ export function AuthScreen() {
 
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="relative w-full max-w-sm">
         <div className="mb-6 flex flex-col items-center text-center">
-          <BloomLogo size={72} />
-          <h1 className="mt-3 text-3xl font-semibold">Welcome to Bloom</h1>
+          <Pip size={84} mood="wave" />
+          <h1 className="mt-3 text-3xl font-semibold">Welcome to Waddle</h1>
           <p className="mt-1 text-ink-soft">Small steps, little by little.</p>
         </div>
 
@@ -82,7 +82,7 @@ export function AuthScreen() {
         </div>
 
         <button onClick={auth.useThisDeviceOnly} className="mx-auto mt-5 flex items-center gap-2 text-sm font-bold text-ink-soft hover:text-ink cursor-pointer">
-          <Smartphone size={16} /> Just use Bloom on this device
+          <Smartphone size={16} /> Just use Waddle on this device
         </button>
       </motion.div>
     </div>

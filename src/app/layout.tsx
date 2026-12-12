@@ -6,11 +6,11 @@ import { AppProvider } from "@/lib/store";
 import { AppShell } from "@/components/AppShell";
 
 export const metadata: Metadata = {
-  title: "Bloom · little by little",
+  title: "Waddle · small steps, every day",
   description: "Small steps, little by little, you're becoming who you want to be.",
   manifest: "/manifest.webmanifest",
   icons: { icon: "/icon.svg", apple: "/icon-192.png" },
-  appleWebApp: { capable: true, title: "Bloom", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Waddle", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {

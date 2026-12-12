@@ -2,7 +2,7 @@ import type { CapacitorConfig } from "@capacitor/cli";
 
 const config: CapacitorConfig = {
   appId: "app.bloom.habits",
-  appName: "Bloom",
+  appName: "Waddle",
   webDir: "out",
   backgroundColor: "#FBF6EE",
   android: { allowMixedContent: false },

@@ -5,7 +5,7 @@ import { Capacitor } from "@capacitor/core";
  * Reminder plumbing. The app describes *what* should be reminded and when;
  * a driver decides *how*. Today there are two drivers:
  *  - native (Android app): real scheduled notifications via Capacitor
- *  - web: a gentle in-page notification while Bloom is open
+ *  - web: a gentle in-page notification while Waddle is open
  * A push-notification driver (e.g. FCM / web push) can be added later
  * by implementing `ReminderDriver`.
  */

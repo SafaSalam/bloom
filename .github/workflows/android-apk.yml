@@ -1,6 +1,6 @@
-name: Bloom Android APK
+name: Waddle Android APK
 
-# Builds the Bloom web app, wraps it with Capacitor and publishes an
+# Builds the Waddle web app, wraps it with Capacitor and publishes an
 # installable APK as a GitHub Release ("latest").
 on:
   push:
@@ -57,21 +57,24 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon --stacktrace
-          cp app/build/outputs/apk/debug/app-debug.apk ../Bloom.apk
+          cp app/build/outputs/apk/debug/app-debug.apk ../Waddle.apk
+          cp ../Waddle.apk ../Bloom.apk  # old link keeps working
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Bloom-apk
-          path: Bloom.apk
+          name: Waddle-apk
+          path: Waddle.apk
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: "Bloom 🌸 (latest Android build)"
+          name: "Waddle (latest Android build)"
           target_commitish: ${{ github.sha }}
           make_latest: true
           body: |
-            Download **Bloom.apk** below on your Android phone, open it, and allow
+            Download **Waddle.apk** below on your Android phone, open it, and allow
             "Install unknown apps" when asked. Built from ${{ github.sha }}.
-          files: Bloom.apk
+          files: |
+            Waddle.apk
+            Bloom.apk

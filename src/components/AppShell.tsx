@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { Sun, Compass, ChartNoAxesColumn, NotebookPen, Flower2, RotateCcw, User } from "lucide-react";
 import { useStore } from "@/lib/store";
-import { BloomLogo } from "./illustrations";
 import { Pip } from "./Pip";
 import { Onboarding } from "./Onboarding";
 import { AuthScreen } from "./AuthScreen";
@@ -47,7 +46,7 @@ function ErrorScreen() {
         {error && <p className="mt-3 rounded-2xl bg-blush-100 px-4 py-2 text-xs text-blush-700">{error}</p>}
         <div className="mt-6 flex flex-col gap-2">
           <Button icon={RotateCcw} onClick={auth.retry}>Try again</Button>
-          {cloudAvailable && <Button variant="ghost" onClick={auth.useThisDeviceOnly}>Use Bloom offline on this device</Button>}
+          {cloudAvailable && <Button variant="ghost" onClick={auth.useThisDeviceOnly}>Use Waddle offline on this device</Button>}
         </div>
       </div>
     </div>
@@ -68,8 +67,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Desktop / tablet sidebar */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-[248px] flex-col border-r border-line bg-paper px-5 py-7 backdrop-blur md:flex">
         <Link href="/" className="mb-9 flex items-center gap-2.5 px-2">
-          <BloomLogo size={38} />
-          <span className="font-display text-2xl font-medium">Bloom</span>
+          <Pip size={40} bob={false} />
+          <span className="font-display text-2xl font-medium">Waddle</span>
         </Link>
         <nav className="flex flex-col gap-1" aria-label="Main">
           {NAV.map((n) => {

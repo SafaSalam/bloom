@@ -1,4 +1,4 @@
-# Bloom 🌸
+# Waddle 🐧
 
 > Small steps, little by little, you're becoming who you want to be.
 
@@ -13,9 +13,9 @@ Framer Motion · Lucide · Supabase (Auth + Postgres + RLS) · Capacitor (Androi
 ## Get it on your phone
 
 * **Android app (APK):** every push to `main` runs the
-  *Bloom Android APK* GitHub Action and publishes `Bloom.apk` to the
+  *Bloom Android APK* GitHub Action and publishes `Waddle.apk` to the
   **latest** release of this repository. Open the release on your phone,
-  download `Bloom.apk`, and allow "Install unknown apps" when asked.
+  download `Waddle.apk`, and allow "Install unknown apps" when asked.
 * **Any phone (incl. iPhone):** deploy the `out/` folder to any static host
   (e.g. Vercel), open it in the browser and choose
   *Add to Home Screen*.
@@ -31,11 +31,11 @@ npm run build      # static site in out/
 
 ## Data & accounts
 
-Bloom works in two modes, chosen automatically:
+Waddle works in two modes, chosen automatically:
 
 | Mode | When | Where data lives |
 |------|------|------------------|
-| On this device | no Supabase env vars, or "Just use Bloom on this device" | `localStorage` |
+| On this device | no Supabase env vars, or "Just use Waddle on this device" | `localStorage` |
 | Cloud sync | `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_ANON_KEY` set | Supabase Postgres, per user via RLS |
 
 To enable cloud sync:
