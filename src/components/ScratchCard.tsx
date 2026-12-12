@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { celebrateTap } from "@/lib/haptics";
 
 /**
- * A scratch-off card. A pastel foil covers the children; drag a finger
+ * A scratch-off card. A lilac foil covers the children; drag a finger
  * (or mouse) across it to scratch it away. Once about half is cleared the
  * foil fades and `onReveal` fires. Keyboard users can press the card's
  * "Reveal" button instead.
@@ -14,7 +14,7 @@ export function ScratchCard({
   revealed,
   onReveal,
   foil = "#DCD6F7",
-  label = "scratch me",
+  label = "Scratch to reveal",
   children,
   className = "",
 }: {
@@ -50,60 +50,44 @@ export function ScratchCard({
     if (!ctx) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalCompositeOperation = "source-over";
-    // pastel foil with a whisper of shimmer
+    // the one brand foil: flat lilac with a fine white speckle
     ctx.fillStyle = foil;
     ctx.fillRect(0, 0, width, height);
-    const sheen = ctx.createLinearGradient(0, 0, width, height);
-    sheen.addColorStop(0, "rgba(255,255,255,0.0)");
-    sheen.addColorStop(0.5, "rgba(255,255,255,0.35)");
-    sheen.addColorStop(1, "rgba(255,255,255,0.0)");
-    ctx.fillStyle = sheen;
-    ctx.fillRect(0, 0, width, height);
-    // tiny white sparkles, scattered the same way every time
-    const sparkle = (x: number, y: number, r: number) => {
-      ctx.beginPath();
-      ctx.moveTo(x, y - r);
-      ctx.quadraticCurveTo(x, y, x + r, y);
-      ctx.quadraticCurveTo(x, y, x, y + r);
-      ctx.quadraticCurveTo(x, y, x - r, y);
-      ctx.quadraticCurveTo(x, y, x, y - r);
-      ctx.fill();
-    };
-    ctx.fillStyle = "rgba(255,255,255,0.85)";
+    ctx.fillStyle = "rgba(255,255,255,0.75)";
     let seed = 7;
     const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
-    const count = Math.round((width * height) / 2600);
+    const count = Math.round((width * height) / 420);
+    const cx = width / 2;
+    const cy = height / 2 - 12;
     for (let i = 0; i < count; i++) {
       const x = rnd() * width;
       const y = rnd() * height;
-      if (Math.abs(y - height / 2) < 26) continue; // keep the label clear
-      if (rnd() > 0.7) sparkle(x, y, 3 + rnd() * 3);
-      else {
-        ctx.beginPath();
-        ctx.arc(x, y, 1.2 + rnd() * 1.2, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-    // a little flower above the label
-    const cx = width / 2;
-    const cy = height / 2 - 26;
-    ctx.fillStyle = "rgba(255,255,255,0.95)";
-    for (let i = 0; i < 5; i++) {
-      const a = (i / 5) * Math.PI * 2 - Math.PI / 2;
+      const r = 0.6 + rnd() * 1.1;
+      if (Math.hypot(x - cx, (y - cy - 10) * 1.4) < 62) continue; // keep the mark clear
       ctx.beginPath();
-      ctx.ellipse(cx + Math.cos(a) * 7, cy + Math.sin(a) * 7, 5, 7, a + Math.PI / 2, 0, Math.PI * 2);
+      ctx.arc(x, y, r, 0, Math.PI * 2);
       ctx.fill();
     }
-    ctx.fillStyle = "#FFE08A";
+    // the Bloom flower mark
+    const small = height < 140;
+    const k = small ? 0.8 : 1;
+    ctx.fillStyle = "#6A5ABD";
+    for (let i = 0; i < 5; i++) {
+      const ang = (i / 5) * Math.PI * 2 - Math.PI / 2;
+      ctx.beginPath();
+      ctx.ellipse(cx + Math.cos(ang) * 9 * k, cy + Math.sin(ang) * 9 * k, 7 * k, 9.5 * k, ang + Math.PI / 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = foil;
     ctx.beginPath();
-    ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+    ctx.arc(cx, cy, 5 * k, 0, Math.PI * 2);
     ctx.fill();
     // label
-    ctx.fillStyle = "#7F6FC0";
+    ctx.fillStyle = "#4B3D96";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.font = `500 15px Fredoka, ui-rounded, system-ui, sans-serif`;
-    ctx.fillText(label, width / 2, height / 2 + 6);
+    ctx.font = `700 13px "Manrope Variable", system-ui, sans-serif`;
+    ctx.fillText(label, cx, cy + 34 * k);
   }, [foil, label]);
 
   useEffect(() => {

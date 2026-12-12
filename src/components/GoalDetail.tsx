@@ -18,10 +18,10 @@ function ItemRow({ m, onToggle, onDelete }: { m: Milestone; onToggle: () => void
     <motion.li layout initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="group flex items-center gap-3 rounded-2xl bg-white px-3 py-2.5 shadow-soft">
       <span className="relative">
         <Burst show={burst} count={10} />
-        <CheckCircle size={28} checked={m.done} color={m.kind === "task" ? "#F2CF6B" : "#A99BD8"} label={m.done ? `Undo “${m.title}”` : `Complete “${m.title}”`} onClick={() => { if (!m.done) { fire(); void celebrateTap(); } onToggle(); }} />
+        <CheckCircle size={28} checked={m.done} color={m.kind === "task" ? "#6A5ABD" : "#6A5ABD"} label={m.done ? `Undo “${m.title}”` : `Complete “${m.title}”`} onClick={() => { if (!m.done) { fire(); void celebrateTap(); } onToggle(); }} />
       </span>
       <span className={cn("flex-1 font-semibold transition", m.done && "text-ink-faint line-through decoration-2")}>{m.title}</span>
-      <button aria-label={`Delete “${m.title}”`} onClick={onDelete} className="grid h-8 w-8 place-items-center rounded-full text-ink-faint opacity-60 transition hover:bg-pink-soft group-hover:opacity-100 cursor-pointer"><X size={15} /></button>
+      <button aria-label={`Delete “${m.title}”`} onClick={onDelete} className="grid h-8 w-8 place-items-center rounded-full text-ink-faint opacity-60 transition hover:bg-sunken group-hover:opacity-100 cursor-pointer"><X size={15} /></button>
     </motion.li>
   );
 }
@@ -31,7 +31,7 @@ function AddRow({ placeholder, onAdd }: { placeholder: string; onAdd: (t: string
   return (
     <form
       onSubmit={(e) => { e.preventDefault(); if (t.trim()) { onAdd(t.trim()); setT(""); } }}
-      className="flex items-center gap-2 rounded-2xl border-2 border-dashed border-line px-3 py-1.5 focus-within:border-plum"
+      className="flex items-center gap-2 rounded-2xl border border-dashed border-line px-3 py-1.5 focus-within:border-plum"
     >
       <Plus size={16} className="text-ink-faint" />
       <input value={t} maxLength={140} onChange={(e) => setT(e.target.value)} placeholder={placeholder} aria-label={placeholder} className="h-9 flex-1 bg-transparent text-[15px] outline-none placeholder:text-ink-faint" />
@@ -58,7 +58,7 @@ export function GoalDetail({ goal, onClose }: { goal: Goal | null; onClose: () =
   const toggle = (id: string) => {
     const before = items.filter((m) => m.done).length;
     const nowDone = actions.toggleMilestone(id);
-    if (nowDone && before + 1 === items.length) toast("Goal complete! You did it! 🎉", "🏆");
+    if (nowDone && before + 1 === items.length) toast("Goal complete! You did it!", "🏆");
     else if (nowDone) toast("One step closer!", "✨");
   };
 
@@ -66,8 +66,8 @@ export function GoalDetail({ goal, onClose }: { goal: Goal | null; onClose: () =
     <>
       <Sheet open={Boolean(goal) && !editing} onClose={onClose} title={`${live.emoji} ${live.title}`} wide>
         <div className="space-y-6 pb-2">
-          <div className="flex items-center gap-5 rounded-[22px] bg-white p-5 shadow-soft">
-            <ProgressRing value={pct} size={92} stroke={11} color={live.completedAt ? "#8FCFB0" : CATEGORIES[live.category].dot}>
+          <div className="flex items-center gap-5 rounded-2xl bg-white p-5 shadow-soft">
+            <ProgressRing value={pct} size={92} stroke={11} color={live.completedAt ? "#7FB596" : CATEGORIES[live.category].dot}>
               <span className="font-display text-xl font-semibold">{Math.round(pct * 100)}%</span>
             </ProgressRing>
             <div className="min-w-0 flex-1 space-y-1 text-sm">
@@ -84,7 +84,7 @@ export function GoalDetail({ goal, onClose }: { goal: Goal | null; onClose: () =
 
           <AnimatePresence>
             {live.completedAt && (
-              <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="flex items-center gap-3 rounded-[22px] bg-mint p-4">
+              <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="flex items-center gap-3 rounded-2xl bg-mint p-4">
                 <PartyPopper size={22} />
                 <p className="font-display text-lg">You completed this goal. Look how far you&apos;ve come!</p>
               </motion.div>
@@ -130,7 +130,7 @@ export function GoalDetail({ goal, onClose }: { goal: Goal | null; onClose: () =
                 aria-label="Link a habit"
                 value=""
                 onChange={(e) => { const h = data.habits.find((x) => x.id === e.target.value); if (h) { actions.saveHabit({ ...h, goalId: live.id }); toast(`Linked “${h.name}”`, "🔗"); } }}
-                className="mt-2 w-full rounded-2xl border-2 border-dashed border-line bg-transparent px-4 py-2.5 text-sm font-semibold text-ink-soft outline-none focus:border-plum"
+                className="mt-2 w-full rounded-2xl border border-dashed border-line bg-transparent px-4 py-2.5 text-sm font-semibold text-ink-soft outline-none focus:border-plum"
               >
                 <option value="">+ Link a habit…</option>
                 {unlinked.map((h) => <option key={h.id} value={h.id}>{h.name}</option>)}

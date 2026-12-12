@@ -288,9 +288,9 @@ export function BloomLogo({ size = 36, ...p }: P) {
     <svg width={size} height={size} viewBox="0 0 48 48" fill="none" {...p}>
       <rect width="48" height="48" rx="14" fill="#DCD6F7" />
       {[0, 72, 144, 216, 288].map((r) => (
-        <ellipse key={r} cx="24" cy="15" rx="6" ry="8.5" fill="#FBEDF3" stroke="#E9B6CC" strokeWidth="1.2" transform={`rotate(${r} 24 24)`} />
+        <ellipse key={r} cx="24" cy="15.5" rx="6.2" ry="8.6" fill="#6A5ABD" transform={`rotate(${r} 24 24)`} />
       ))}
-      <circle cx="24" cy="24" r="6" fill="#FFE08A" stroke="#F2CF6B" strokeWidth="1.2" />
+      <circle cx="24" cy="24" r="4.6" fill="#DCD6F7" />
     </svg>
   );
 }

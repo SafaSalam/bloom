@@ -19,7 +19,7 @@ export function Toasts() {
             onClick={() => dismissToast(t.id)}
             className={cn(
               "pointer-events-auto flex max-w-sm items-center gap-2.5 rounded-full px-5 py-3 text-sm font-bold shadow-lift cursor-pointer",
-              t.tone === "error" ? "bg-pink text-[#8a3459]" : "bg-white text-ink ring-2 ring-lavender",
+              t.tone === "error" ? "bg-pink text-blush-700" : "bg-white text-ink ring-2 ring-lilac-200",
             )}
           >
             {t.emoji && <span className="text-base">{t.emoji}</span>}

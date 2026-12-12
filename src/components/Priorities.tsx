@@ -28,7 +28,7 @@ export function Priorities({ date }: { date: string }) {
   };
 
   return (
-    <div className="rounded-[22px] bg-white p-5 shadow-soft">
+    <div className="rounded-2xl bg-white p-5 shadow-soft">
       <div className="mb-3 flex items-center justify-between">
         <h2 className="text-lg font-semibold">Top 3 priorities</h2>
         <span className="text-xs font-bold text-ink-faint">{list.length}/{MAX_PRIORITIES}</span>
@@ -47,7 +47,7 @@ export function Priorities({ date }: { date: string }) {
               <CheckCircle
                 size={28}
                 checked={p.done}
-                color="#F2CF6B"
+                color="#6A5ABD"
                 label={p.done ? `Mark “${p.title}” as not done` : `Complete “${p.title}”`}
                 onClick={() => {
                   const nowDone = actions.updatePriority(p.id, { done: !p.done });
@@ -60,7 +60,7 @@ export function Priorities({ date }: { date: string }) {
               <span className={cn("flex-1 text-[15px] font-semibold transition", p.done && "text-ink-faint line-through decoration-2")}>
                 <span className="mr-1.5 text-ink-faint">{i + 1}.</span>{p.title}
               </span>
-              <button aria-label={`Remove “${p.title}”`} onClick={() => actions.deletePriority(p.id)} className="grid h-8 w-8 place-items-center rounded-full text-ink-faint opacity-60 transition hover:bg-pink-soft hover:text-ink group-hover:opacity-100 cursor-pointer">
+              <button aria-label={`Remove “${p.title}”`} onClick={() => actions.deletePriority(p.id)} className="grid h-8 w-8 place-items-center rounded-full text-ink-faint opacity-60 transition hover:bg-sunken hover:text-ink group-hover:opacity-100 cursor-pointer">
                 <X size={15} />
               </button>
             </motion.li>
@@ -69,7 +69,7 @@ export function Priorities({ date }: { date: string }) {
       </ul>
       {!full ? (
         <form onSubmit={add} className="mt-2">
-          <div className="flex items-center gap-2 rounded-2xl border-2 border-dashed border-line px-3 py-1.5 focus-within:border-plum">
+          <div className="flex items-center gap-2 rounded-2xl border border-dashed border-line px-3 py-1.5 focus-within:border-plum">
             <Plus size={18} className="text-ink-faint" />
             <input
               value={text}
@@ -81,7 +81,7 @@ export function Priorities({ date }: { date: string }) {
             />
             {text.trim() && <button type="submit" className="rounded-full bg-lavender px-3 py-1 text-xs font-bold text-ink cursor-pointer">Add</button>}
           </div>
-          {error && <p role="alert" className="mt-1.5 text-xs font-semibold text-[#c25584]">{error}</p>}
+          {error && <p role="alert" className="mt-1.5 text-xs font-semibold text-blush-700">{error}</p>}
         </form>
       ) : (
         <p className="mt-3 text-center text-xs font-semibold text-ink-faint">Three is the sweet spot ✨</p>

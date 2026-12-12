@@ -1,11 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/fredoka/400.css";
-import "@fontsource/fredoka/500.css";
-import "@fontsource/fredoka/600.css";
-import "@fontsource/nunito/400.css";
-import "@fontsource/nunito/600.css";
-import "@fontsource/nunito/700.css";
-import "@fontsource/nunito/800.css";
+import "@fontsource-variable/fraunces/index.css";
+import "@fontsource-variable/manrope/index.css";
 import "./globals.css";
 import { AppProvider } from "@/lib/store";
 import { AppShell } from "@/components/AppShell";
@@ -19,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FFFCF7",
+  themeColor: "#FAF8F5",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

@@ -7,7 +7,7 @@ import { useStore } from "@/lib/store";
 import { FOCUS_AREAS, CATEGORIES, habitIcon } from "@/lib/meta";
 import { goalSuggestions, suggestTemplates, type HabitTemplate } from "@/lib/sample";
 import type { FocusArea } from "@/lib/types";
-import { Bloomie, Cloud, Flower, Sparkle } from "./illustrations";
+import { BloomLogo } from "./illustrations";
 import { Button, Chip, Input, Toggle, cn } from "./ui";
 import { frequencyLabel } from "@/lib/stats";
 
@@ -41,16 +41,6 @@ export function Onboarding() {
 
   return (
     <div className="relative min-h-dvh overflow-hidden bg-cream">
-      {/* soft background decor */}
-      <Cloud size={130} className="absolute -left-6 top-16 opacity-80" />
-      <Cloud size={90} className="absolute right-4 top-40 opacity-70" />
-      <Sparkle size={18} color="#FFE08A" className="absolute right-16 top-20" />
-      <Sparkle size={12} className="absolute left-20 top-64" />
-      <div className="absolute -bottom-4 left-0 right-0 flex justify-around opacity-70">
-        {[0, 1, 2, 3, 4, 5].map((i) => (
-          <Flower key={i} size={28 + (i % 3) * 6} variant={i} hue={i} />
-        ))}
-      </div>
 
       <div className="safe-top relative mx-auto flex min-h-dvh max-w-md flex-col px-6 pb-28 pt-8">
         <div className="mb-8 flex items-center gap-3">
@@ -63,7 +53,7 @@ export function Onboarding() {
           )}
           <div className="flex flex-1 gap-1.5" aria-label={`Step ${step + 1} of ${STEPS}`}>
             {Array.from({ length: STEPS }).map((_, i) => (
-              <span key={i} className={cn("h-2 flex-1 rounded-full transition-colors duration-500", i <= step ? "bg-plum" : "bg-lavender-soft")} />
+              <span key={i} className={cn("h-2 flex-1 rounded-full transition-colors duration-500", i <= step ? "bg-plum" : "bg-sunken")} />
             ))}
           </div>
         </div>
@@ -80,9 +70,9 @@ export function Onboarding() {
             {step === 0 && (
               <div>
                 <motion.div animate={{ rotate: [0, -4, 4, 0] }} transition={{ repeat: Infinity, duration: 3 }} className="w-fit">
-                  <Bloomie size={120} mood="wave" />
+                  <BloomLogo size={88} />
                 </motion.div>
-                <h1 className="mt-4 text-[32px] font-semibold leading-tight">Hi, I&apos;m Bloom 🌸</h1>
+                <h1 className="mt-4 text-[32px] font-semibold leading-tight">Hi, I&apos;m Bloom</h1>
                 <p className="mt-2 text-lg text-ink-soft">
                   Small steps, little by little, you&apos;re becoming who you want to be. Let&apos;s set up your little garden — it takes under a minute.
                 </p>
@@ -105,11 +95,11 @@ export function Onboarding() {
                         aria-pressed={on}
                         onClick={() => setFocus(on ? focus.filter((x) => x !== f.key) : [...focus, f.key])}
                         className={cn(
-                          "flex items-center gap-3 rounded-2xl border-2 bg-white px-4 py-3.5 text-left font-bold transition cursor-pointer",
-                          on ? "border-plum bg-lavender-soft" : "border-transparent shadow-soft",
+                          "flex items-center gap-3 rounded-2xl border bg-white px-4 py-3.5 text-left font-bold transition cursor-pointer",
+                          on ? "border-plum bg-sunken" : "border-transparent shadow-soft",
                         )}
                       >
-                        <span className="text-xl">{f.emoji}</span>
+                        
                         <span className="flex-1">{f.label}</span>
                         <span className={cn("grid h-6 w-6 place-items-center rounded-full border-2 transition", on ? "border-plum bg-plum text-white" : "border-lavender")}>
                           {on && <Check size={14} strokeWidth={3.5} />}
@@ -139,7 +129,7 @@ export function Onboarding() {
 
             {step === 3 && (
               <div>
-                <h1 className="text-[28px] font-semibold leading-tight">Let&apos;s plant your first habits 🌱</h1>
+                <h1 className="text-[28px] font-semibold leading-tight">Let&apos;s plant your first habits</h1>
                 <p className="mt-2 text-ink-soft">Start small — two or three is perfect. Each has a tiny &ldquo;minimum version&rdquo; for busy days.</p>
                 <div className="mt-6 flex flex-col gap-2.5">
                   {templates.map((t) => {
@@ -150,7 +140,7 @@ export function Onboarding() {
                         key={t.name}
                         aria-pressed={on}
                         onClick={() => setPicked(on ? chosen.filter((x) => x !== t.name) : [...chosen, t.name])}
-                        className={cn("flex items-center gap-3 rounded-2xl border-2 bg-white px-4 py-3 text-left transition cursor-pointer", on ? "border-plum" : "border-transparent shadow-soft")}
+                        className={cn("flex items-center gap-3 rounded-2xl border bg-white px-4 py-3 text-left transition cursor-pointer", on ? "border-plum" : "border-transparent shadow-soft")}
                       >
                         <span className={cn("grid h-10 w-10 shrink-0 place-items-center rounded-xl", CATEGORIES[t.category].chip)}>
                           <Icon size={19} />
@@ -168,8 +158,8 @@ export function Onboarding() {
                     );
                   })}
                 </div>
-                <div className="mt-5 flex items-center gap-3 rounded-2xl bg-butter-soft p-4">
-                  <Sparkles size={20} className="shrink-0 text-[#c9a227]" />
+                <div className="mt-5 flex items-center gap-3 rounded-2xl bg-sunken p-4">
+                  <Sparkles size={20} className="shrink-0 text-lilac-500" />
                   <div className="flex-1 text-sm">
                     <p className="font-bold">Fill in a few weeks of example history</p>
                     <p className="text-ink-soft">See your charts and garden come alive. You can clear it later in Profile.</p>
@@ -181,7 +171,7 @@ export function Onboarding() {
           </motion.div>
         </AnimatePresence>
 
-        {error && <p role="alert" className="mt-4 text-sm font-semibold text-[#c25584]">{error}</p>}
+        {error && <p role="alert" className="mt-4 text-sm font-semibold text-blush-700">{error}</p>}
       </div>
 
       <div className="safe-bottom fixed inset-x-0 bottom-0 bg-gradient-to-t from-cream via-cream to-transparent px-6 pb-6 pt-8">

@@ -13,7 +13,7 @@ import { GoalDetail } from "@/components/GoalDetail";
 import { Star } from "@/components/illustrations";
 import { Button, EmptyState, PageHeader, ProgressBar, cn } from "@/components/ui";
 
-const TINTS = ["bg-lavender-soft", "bg-pink-soft", "bg-butter-soft", "bg-mint-soft"];
+const TINTS = ["bg-white"];
 
 export default function GoalsPage() {
   const { data } = useStore();
@@ -47,12 +47,12 @@ export default function GoalsPage() {
           <ChevronRight size={18} className="mt-1 text-ink-faint transition group-hover:translate-x-1" />
         </div>
         <div className="mt-4 flex items-center gap-3">
-          <ProgressBar value={pct} color={g.completedAt ? "bg-[#8FCFB0]" : "bg-plum"} className="bg-white/80" />
-          <span className="w-10 text-right text-sm font-extrabold">{Math.round(pct * 100)}%</span>
+          <ProgressBar value={pct} color={g.completedAt ? "bg-sage-500" : "bg-plum"} className="bg-white/80" />
+          <span className="w-10 text-right text-sm font-bold">{Math.round(pct * 100)}%</span>
         </div>
         <div className="mt-3 space-y-1 text-sm">
           {g.completedAt ? (
-            <p className="font-bold text-[#3d7a5c]">Completed {prettyDate(g.completedAt.slice(0, 10), { month: "short", day: "numeric" })} 🎉</p>
+            <p className="font-bold text-sage-700">Completed {prettyDate(g.completedAt.slice(0, 10), { month: "short", day: "numeric" })}</p>
           ) : next ? (
             <p className="truncate text-ink-soft"><span className="font-bold text-ink">Next:</span> {next.title}</p>
           ) : (
@@ -82,7 +82,7 @@ export default function GoalsPage() {
       ) : (
         <>
           <div className="grid gap-4 sm:grid-cols-2">{active.map(card)}</div>
-          {active.length === 0 && <p className="rounded-[22px] bg-mint-soft p-5 text-center font-display text-lg">All goals complete! Time to dream up the next one? 🌈</p>}
+          {active.length === 0 && <p className="rounded-2xl bg-sage-100 p-5 text-center font-display text-lg">All goals complete! Time to dream up the next one?</p>}
           {done.length > 0 && (
             <>
               <h2 className="mb-3 mt-10 text-lg font-semibold">Completed journeys 🏆</h2>

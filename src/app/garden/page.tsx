@@ -41,24 +41,24 @@ export default function GardenPage() {
 
       <GardenScene garden={g} />
 
-      <div className="mt-5 rounded-[22px] bg-white p-5 shadow-soft">
+      <div className="mt-5 rounded-2xl bg-white p-5 shadow-soft">
         <div className="flex items-baseline justify-between gap-3">
           <p className="font-display text-xl font-medium">{level.name}</p>
           {level.nextName && <p className="text-sm font-semibold text-ink-soft">Next: {level.nextName}</p>}
         </div>
-        <ProgressBar value={level.progress} color="bg-[#8FCFB0]" className="mt-3 bg-mint-soft" />
+        <ProgressBar value={level.progress} color="bg-sage-500" className="mt-3 bg-sage-100" />
       </div>
 
       <div className="mt-5 grid gap-3 sm:grid-cols-3">
-        <div className="flex items-center gap-3 rounded-[22px] bg-pink-soft p-4">
+        <div className="flex items-center gap-3 rounded-2xl bg-blush-100 p-4">
           <Flower size={30} hue={0} />
           <div><p className="font-display text-2xl font-semibold leading-none">{g.flowers}</p><p className="text-sm text-ink-soft">flowers · 1 per habit done</p></div>
         </div>
-        <div className="flex items-center gap-3 rounded-[22px] bg-mint-soft p-4">
+        <div className="flex items-center gap-3 rounded-2xl bg-sage-100 p-4">
           <Plant size={44} />
           <div><p className="font-display text-2xl font-semibold leading-none">{g.plants}</p><p className="text-sm text-ink-soft">plants · good weeks ({s.goodWeeks}) + milestones ({s.milestonesDone})</p></div>
         </div>
-        <div className="flex items-center gap-3 rounded-[22px] bg-butter-soft p-4">
+        <div className="flex items-center gap-3 rounded-2xl bg-sunken p-4">
           <Decoration kind="butterfly" size={40} />
           <div><p className="font-display text-2xl font-semibold leading-none">{g.decorations.length}/{DECORATIONS.length}</p><p className="text-sm text-ink-soft">treasures found</p></div>
         </div>
@@ -75,9 +75,9 @@ export default function GardenPage() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.04 }}
-              className={cn("relative flex flex-col items-center rounded-[22px] p-4 text-center", has ? "bg-white shadow-soft" : "border-2 border-dashed border-line")}
+              className={cn("relative flex flex-col items-center rounded-2xl p-4 text-center", has ? "bg-white shadow-soft" : "border border-dashed border-line")}
             >
-              {isNew && <span className="absolute right-2 top-2 rounded-full bg-pink px-2 py-0.5 text-[10px] font-extrabold">NEW</span>}
+              {isNew && <span className="absolute right-2 top-2 rounded-full bg-pink px-2 py-0.5 text-[10px] font-bold">NEW</span>}
               <div className={cn(!has && "opacity-30 grayscale")}><Decoration kind={d.key} size={52} /></div>
               <p className="mt-2 text-sm font-bold">{d.label}</p>
               <p className="mt-0.5 flex items-center gap-1 text-xs text-ink-soft">{!has && <Lock size={10} />}{d.hint}</p>

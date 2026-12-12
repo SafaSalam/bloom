@@ -32,7 +32,7 @@ export function GardenScene({ garden, compact = false, className }: { garden: Ga
   };
 
   return (
-    <div className={cn("relative overflow-hidden rounded-[22px] bg-[#EEF0FB]", compact ? "h-44" : "h-[420px] sm:h-[480px]", className)}>
+    <div className={cn("relative overflow-hidden rounded-2xl bg-lilac-100", compact ? "h-44" : "h-[420px] sm:h-[480px]", className)}>
       {/* sky */}
       <motion.div className="absolute left-[6%] top-[8%]" animate={reduce ? undefined : { x: [0, 18, 0] }} transition={{ repeat: Infinity, duration: 18, ease: "easeInOut" }}>
         <Cloud size={compact ? 70 : 120} />
@@ -40,12 +40,12 @@ export function GardenScene({ garden, compact = false, className }: { garden: Ga
       <motion.div className="absolute right-[18%] top-[16%]" animate={reduce ? undefined : { x: [0, -14, 0] }} transition={{ repeat: Infinity, duration: 22, ease: "easeInOut" }}>
         <Cloud size={compact ? 50 : 90} />
       </motion.div>
-      <Sparkle size={12} color="#FFE08A" className="absolute left-[40%] top-[10%]" />
+      <Sparkle size={12} color="#DCD6F7" className="absolute left-[40%] top-[10%]" />
       <Sparkle size={9} className="absolute left-[70%] top-[30%]" />
 
       {/* ground */}
-      <div className="absolute inset-x-[-10%] bottom-0 h-[58%] rounded-t-[50%] bg-[#D8EEE3]" />
-      <div className="absolute inset-x-[-5%] bottom-0 h-[44%] rounded-t-[45%] bg-[#CBE7D8]" />
+      <div className="absolute inset-x-[-10%] bottom-0 h-[58%] rounded-t-[50%] bg-sage-100" />
+      <div className="absolute inset-x-[-5%] bottom-0 h-[44%] rounded-t-[45%] bg-[#CFE3D7]" />
 
       {/* decorations */}
       {garden.decorations.map((k) => {

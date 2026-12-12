@@ -22,22 +22,23 @@ export function habitIcon(key: string): LucideIcon {
 
 export interface CategoryMeta {
   label: string;
-  bg: string; // tailwind bg class for soft tint
-  chip: string; // stronger tint
-  dot: string; // hex for charts / garden
-  foil: string; // pastel hex for scratch cards
+  /** Categories share one look on purpose: told apart by icon, not colour. */
+  bg: string; // done-state fill
+  chip: string; // icon tile
+  dot: string; // hex for charts
+  foil: string; // the single brand scratch foil
   icon: string;
 }
 
 export const CATEGORIES: Record<HabitCategory, CategoryMeta> = {
-  health: { label: "Health & Fitness", bg: "bg-mint-soft", chip: "bg-mint", dot: "#8fcfb0", foil: "#D8EEE3", icon: "dumbbell" },
-  learning: { label: "Learning", bg: "bg-lavender-soft", chip: "bg-lavender", dot: "#a99bd8", foil: "#DCD6F7", icon: "book" },
-  career: { label: "Career", bg: "bg-butter-soft", chip: "bg-butter", dot: "#f2cf6b", foil: "#FFF0C2", icon: "briefcase" },
-  business: { label: "Business", bg: "bg-pink-soft", chip: "bg-pink", dot: "#eaa5c4", foil: "#F7DCE8", icon: "store" },
-  personal: { label: "Personal Development", bg: "bg-lavender-soft", chip: "bg-lavender", dot: "#b9aee6", foil: "#DCD6F7", icon: "sprout" },
-  spirituality: { label: "Spirituality", bg: "bg-butter-soft", chip: "bg-butter", dot: "#f5d98c", foil: "#FFF0C2", icon: "feather" },
-  selfcare: { label: "Self-care", bg: "bg-pink-soft", chip: "bg-pink", dot: "#f2b8d0", foil: "#F7DCE8", icon: "heart" },
-  custom: { label: "Custom", bg: "bg-mint-soft", chip: "bg-mint", dot: "#a8dcc3", foil: "#D8EEE3", icon: "sparkles" },
+  health: { label: "Health & Fitness", bg: "bg-sage-100", chip: "bg-sunken", dot: "#6A5ABD", foil: "#DCD6F7", icon: "dumbbell" },
+  learning: { label: "Learning", bg: "bg-sage-100", chip: "bg-sunken", dot: "#6A5ABD", foil: "#DCD6F7", icon: "book" },
+  career: { label: "Career", bg: "bg-sage-100", chip: "bg-sunken", dot: "#6A5ABD", foil: "#DCD6F7", icon: "briefcase" },
+  business: { label: "Business", bg: "bg-sage-100", chip: "bg-sunken", dot: "#6A5ABD", foil: "#DCD6F7", icon: "store" },
+  personal: { label: "Personal Development", bg: "bg-sage-100", chip: "bg-sunken", dot: "#6A5ABD", foil: "#DCD6F7", icon: "sprout" },
+  spirituality: { label: "Spirituality", bg: "bg-sage-100", chip: "bg-sunken", dot: "#6A5ABD", foil: "#DCD6F7", icon: "feather" },
+  selfcare: { label: "Self-care", bg: "bg-sage-100", chip: "bg-sunken", dot: "#6A5ABD", foil: "#DCD6F7", icon: "heart" },
+  custom: { label: "Custom", bg: "bg-sage-100", chip: "bg-sunken", dot: "#6A5ABD", foil: "#DCD6F7", icon: "sparkles" },
 };
 
 export const CATEGORY_KEYS = Object.keys(CATEGORIES) as HabitCategory[];
@@ -82,7 +83,7 @@ export const CHEERS = [
   "That's the spirit!",
   "Little steps, big you!",
   "Proud of you!",
-  "A flower for your garden 🌸",
+  "A flower for your garden",
 ];
 
 export function pick<T>(arr: T[], seed?: number): T {

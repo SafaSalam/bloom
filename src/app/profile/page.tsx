@@ -8,13 +8,13 @@ import { FOCUS_AREAS } from "@/lib/meta";
 import { formatTime } from "@/lib/date";
 import { reminderDriver } from "@/lib/reminders";
 import type { FocusArea } from "@/lib/types";
-import { Bloomie } from "@/components/illustrations";
+
 import { Button, Chip, ConfirmSheet, Field, Input, PageHeader, Toggle, cn } from "@/components/ui";
 
 function Row({ icon: Icon, title, desc, children }: { icon: React.ElementType; title: string; desc?: string; children?: React.ReactNode }) {
   return (
     <div className="flex items-center gap-3 py-3.5">
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-lavender-soft"><Icon size={18} /></span>
+      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-sunken"><Icon size={18} /></span>
       <div className="min-w-0 flex-1">
         <p className="font-bold">{title}</p>
         {desc && <p className="text-sm text-ink-soft">{desc}</p>}
@@ -72,8 +72,8 @@ export default function ProfilePage() {
     <div className="mx-auto max-w-2xl">
       <PageHeader title="Profile" />
 
-      <div className="mb-6 flex items-center gap-4 rounded-[26px] bg-pink p-5">
-        <Bloomie size={72} mood="happy" />
+      <div className="mb-6 flex items-center gap-4 rounded-2xl bg-lilac-100 p-5">
+        <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-lilac-500 font-display text-3xl text-white">{(p.name || "B").slice(0, 1).toUpperCase()}</span>
         <div>
           <p className="font-display text-2xl font-semibold">{p.name}</p>
           <p className="text-sm text-ink/70">Growing since {new Date(p.createdAt).toLocaleDateString(undefined, { month: "long", year: "numeric" })}</p>
@@ -82,11 +82,11 @@ export default function ProfilePage() {
 
       {/* quick links (handy on mobile) */}
       <div className="mb-6 grid grid-cols-2 gap-3">
-        <Link href="/checkin" className="flex items-center gap-3 rounded-[22px] bg-white p-4 font-bold shadow-soft transition hover:shadow-lift"><NotebookPen size={18} /> Reflections <ChevronRight size={16} className="ml-auto text-ink-faint" /></Link>
-        <Link href="/garden" className="flex items-center gap-3 rounded-[22px] bg-white p-4 font-bold shadow-soft transition hover:shadow-lift"><Flower2 size={18} /> My garden <ChevronRight size={16} className="ml-auto text-ink-faint" /></Link>
+        <Link href="/checkin" className="flex items-center gap-3 rounded-2xl bg-white p-4 font-bold shadow-soft transition hover:shadow-lift"><NotebookPen size={18} /> Reflections <ChevronRight size={16} className="ml-auto text-ink-faint" /></Link>
+        <Link href="/garden" className="flex items-center gap-3 rounded-2xl bg-white p-4 font-bold shadow-soft transition hover:shadow-lift"><Flower2 size={18} /> My garden <ChevronRight size={16} className="ml-auto text-ink-faint" /></Link>
       </div>
 
-      <section className="mb-6 rounded-[22px] bg-white p-5 shadow-soft">
+      <section className="mb-6 rounded-2xl bg-white p-5 shadow-soft">
         <h2 className="mb-4 text-lg font-semibold">About you</h2>
         <form onSubmit={saveBasics} className="space-y-4" noValidate>
           <Field label="Name" htmlFor="pf-name" error={nameError}>
@@ -100,18 +100,18 @@ export default function ProfilePage() {
         <p className="mb-2 mt-6 text-sm font-bold">My focus areas</p>
         <div className="flex flex-wrap gap-2">
           {FOCUS_AREAS.map((f) => (
-            <Chip key={f.key} active={p.focusAreas.includes(f.key)} onClick={() => toggleFocus(f.key)}>{f.emoji} {f.label}</Chip>
+            <Chip key={f.key} active={p.focusAreas.includes(f.key)} onClick={() => toggleFocus(f.key)}>{f.label}</Chip>
           ))}
         </div>
       </section>
 
-      <section className="mb-6 rounded-[22px] bg-white px-5 py-2 shadow-soft">
+      <section className="mb-6 rounded-2xl bg-white px-5 py-2 shadow-soft">
         <h2 className="pt-3 text-lg font-semibold">Reminders</h2>
         <Row icon={p.remindersEnabled ? Bell : BellOff} title="Gentle reminders" desc="Nudges at the times you set on habits and goals.">
           <Toggle checked={p.remindersEnabled} onChange={(v) => actions.updateProfile({ remindersEnabled: v })} label="Reminders" />
         </Row>
         {p.remindersEnabled && perm !== "granted" && perm !== "unsupported" && (
-          <div className="mb-3 flex items-center gap-3 rounded-2xl bg-butter-soft p-3 text-sm">
+          <div className="mb-3 flex items-center gap-3 rounded-2xl bg-sunken p-3 text-sm">
             <p className="flex-1">{perm === "denied" ? "Notifications are blocked for Bloom. Allow them in your phone or browser settings." : "Allow notifications so Bloom can remind you."}</p>
             {perm !== "denied" && <Button size="sm" onClick={askPermission}>Allow</Button>}
           </div>
@@ -138,14 +138,14 @@ export default function ProfilePage() {
         {p.remindersEnabled && withReminders.length === 0 && <p className="mb-3 text-sm text-ink-soft">Add a reminder time to any habit or goal to see it here.</p>}
       </section>
 
-      <section className="mb-6 rounded-[22px] bg-white px-5 py-2 shadow-soft">
+      <section className="mb-6 rounded-2xl bg-white px-5 py-2 shadow-soft">
         <h2 className="pt-3 text-lg font-semibold">Garden</h2>
         <Row icon={Flower2} title="Consistency garden" desc="Grow flowers and plants as you show up.">
           <Toggle checked={p.gardenEnabled} onChange={(v) => actions.updateProfile({ gardenEnabled: v })} label="Garden" />
         </Row>
       </section>
 
-      <section className="mb-6 rounded-[22px] bg-white px-5 py-2 shadow-soft">
+      <section className="mb-6 rounded-2xl bg-white px-5 py-2 shadow-soft">
         <h2 className="pt-3 text-lg font-semibold">Your data</h2>
         {mode === "cloud" ? (
           <Row icon={Cloud} title="Synced to your account" desc={email ?? undefined}>
@@ -164,7 +164,7 @@ export default function ProfilePage() {
         </Row>
       </section>
 
-      <p className={cn("pb-4 text-center text-sm text-ink-faint")}>Bloom · Small steps, little by little 🌸</p>
+      <p className={cn("pb-4 text-center text-sm text-ink-faint")}>Bloom · Small steps, little by little</p>
 
       <ConfirmSheet
         open={confirmReset}

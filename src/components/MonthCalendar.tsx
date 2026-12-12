@@ -13,7 +13,7 @@ export interface DayMark {
 
 export function MonthCalendar({
   marks,
-  color = "#A99BD8",
+  color = "#6A5ABD",
   onDayClick,
   isDisabled,
   initialMonth,
@@ -41,17 +41,17 @@ export function MonthCalendar({
   return (
     <div>
       <div className="mb-3 flex items-center justify-between">
-        <button aria-label="Previous month" onClick={() => shift(-1)} className="grid h-8 w-8 place-items-center rounded-full hover:bg-lavender-soft cursor-pointer">
+        <button aria-label="Previous month" onClick={() => shift(-1)} className="grid h-8 w-8 place-items-center rounded-full hover:bg-sunken cursor-pointer">
           <ChevronLeft size={18} />
         </button>
         <span className="font-display text-[15px] font-medium">{title}</span>
-        <button aria-label="Next month" disabled={atCurrent} onClick={() => shift(1)} className="grid h-8 w-8 place-items-center rounded-full hover:bg-lavender-soft disabled:opacity-30 cursor-pointer disabled:cursor-default">
+        <button aria-label="Next month" disabled={atCurrent} onClick={() => shift(1)} className="grid h-8 w-8 place-items-center rounded-full hover:bg-sunken disabled:opacity-30 cursor-pointer disabled:cursor-default">
           <ChevronRight size={18} />
         </button>
       </div>
       <div className="grid grid-cols-7 gap-1.5 text-center">
         {WEEK_ORDER.map((d, i) => (
-          <span key={i} className="pb-1 text-[11px] font-extrabold text-ink-faint">{WEEKDAY_LETTER[d]}</span>
+          <span key={i} className="pb-1 text-[11px] font-bold text-ink-faint">{WEEKDAY_LETTER[d]}</span>
         ))}
         {cells.map((d, i) => {
           if (!d) return <span key={i} />;
@@ -69,11 +69,11 @@ export function MonthCalendar({
               aria-label={`${fromKey(d).toLocaleDateString()}${mark?.label ? `: ${mark.label}` : ""}`}
               className={cn(
                 "relative grid aspect-square place-items-center rounded-xl text-[13px] font-bold transition",
-                onDayClick && !disabled && "cursor-pointer hover:ring-2 hover:ring-lavender",
+                onDayClick && !disabled && "cursor-pointer hover:ring-2 hover:ring-lilac-200",
                 future ? "text-ink-faint/50" : disabled ? "text-ink-faint" : "text-ink",
                 d === today && "ring-2 ring-plum",
               )}
-              style={{ background: lvl > 0 ? `color-mix(in srgb, ${color} ${Math.round(35 + lvl * 65)}%, #F7F4EE)` : future ? "transparent" : "#F7F4EE" }}
+              style={{ background: lvl > 0 ? `color-mix(in srgb, ${color} ${Math.round(35 + lvl * 65)}%, #F3F0EB)` : future ? "transparent" : "#F3F0EB" }}
             >
               {fromKey(d).getDate()}
             </button>

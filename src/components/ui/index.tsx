@@ -11,11 +11,11 @@ export function cn(...c: (string | false | null | undefined)[]) {
 /* ---------------- Button ---------------- */
 type BtnVariant = "primary" | "soft" | "ghost" | "danger" | "white";
 const btnStyles: Record<BtnVariant, string> = {
-  primary: "bg-[#CFC5F3] text-ink hover:bg-[#C3B7EE] shadow-soft",
-  soft: "bg-lavender text-ink hover:bg-[#d1c9f3]",
-  ghost: "bg-transparent text-ink-soft hover:bg-lavender-soft hover:text-ink",
-  danger: "bg-pink text-[#9c3d66] hover:bg-[#f3cbdc]",
-  white: "bg-white text-ink shadow-soft hover:shadow-lift",
+  primary: "bg-lilac-500 text-white hover:bg-lilac-700",
+  soft: "bg-lilac-100 text-lilac-700 hover:bg-lilac-200",
+  ghost: "bg-transparent text-ink-soft hover:bg-sunken hover:text-ink",
+  danger: "bg-blush-100 text-blush-700 hover:brightness-95",
+  white: "bg-white text-ink border border-line hover:bg-sunken",
 };
 
 export const Button = forwardRef<
@@ -47,7 +47,7 @@ export function IconButton({ icon: Icon, label, className, ...p }: ButtonHTMLAtt
     <button
       aria-label={label}
       title={label}
-      className={cn("grid h-10 w-10 place-items-center rounded-full text-ink-soft transition hover:bg-lavender-soft hover:text-ink active:scale-95 cursor-pointer", className)}
+      className={cn("grid h-10 w-10 place-items-center rounded-full text-ink-soft transition hover:bg-sunken hover:text-ink active:scale-95 cursor-pointer", className)}
       {...p}
     >
       <Icon size={19} strokeWidth={2.2} />
@@ -62,7 +62,7 @@ export function Spinner({ className }: { className?: string }) {
 /* ---------------- Card ---------------- */
 export function Card({ className, children, ...p }: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={cn("rounded-[22px] bg-white shadow-soft", className)} {...p}>
+    <div className={cn("rounded-2xl bg-white shadow-soft", className)} {...p}>
       {children}
     </div>
   );
@@ -71,7 +71,7 @@ export function Card({ className, children, ...p }: React.HTMLAttributes<HTMLDiv
 export function SectionTitle({ children, action, className }: { children: ReactNode; action?: ReactNode; className?: string }) {
   return (
     <div className={cn("mb-3 flex items-center justify-between gap-3", className)}>
-      <h2 className="text-lg font-semibold text-ink">{children}</h2>
+      <h2 className="font-heading text-[17px] text-ink">{children}</h2>
       {action}
     </div>
   );
@@ -87,7 +87,7 @@ export function Field({ label, hint, error, children, htmlFor, optional }: { lab
       </label>
       {children}
       {error ? (
-        <p role="alert" className="text-xs font-semibold text-[#c25584]">{error}</p>
+        <p role="alert" className="text-xs font-semibold text-blush-700">{error}</p>
       ) : hint ? (
         <p className="text-xs text-ink-soft">{hint}</p>
       ) : null}
@@ -96,25 +96,25 @@ export function Field({ label, hint, error, children, htmlFor, optional }: { lab
 }
 
 const inputCls =
-  "w-full rounded-2xl border-2 border-line bg-cream px-4 py-3 text-[15px] text-ink placeholder:text-ink-faint outline-none transition focus:border-plum focus:bg-white";
+  "w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] text-ink placeholder:text-ink-faint outline-none transition focus:border-lilac-500 focus:ring-2 focus:ring-lilac-100";
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement> & { invalid?: boolean }>(function Input({ className, invalid, ...p }, ref) {
-  return <input ref={ref} className={cn(inputCls, invalid && "border-[#eaa5c4]", className)} {...p} />;
+  return <input ref={ref} className={cn(inputCls, invalid && "border-blush-700", className)} {...p} />;
 });
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement>>(function Textarea({ className, ...p }, ref) {
   return <textarea ref={ref} className={cn(inputCls, "min-h-[88px] resize-none leading-relaxed", className)} {...p} />;
 });
 
-export function Chip({ active, children, onClick, className, color = "bg-lavender" }: { active?: boolean; children: ReactNode; onClick?: () => void; className?: string; color?: string }) {
+export function Chip({ active, children, onClick, className, color = "bg-lilac-100" }: { active?: boolean; children: ReactNode; onClick?: () => void; className?: string; color?: string }) {
   return (
     <button
       type="button"
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border-2 px-3.5 py-2 text-sm font-bold transition-all active:scale-95 cursor-pointer",
-        active ? cn(color, "border-plum text-ink") : "border-line bg-white text-ink-soft hover:border-lavender",
+        "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-bold transition-all active:scale-95 cursor-pointer",
+        active ? cn(color, "border-lilac-500 text-lilac-700") : "border-line bg-white text-ink-soft hover:border-ink-faint",
         className,
       )}
     >
@@ -131,7 +131,7 @@ export function Toggle({ checked, onChange, label }: { checked: boolean; onChang
       aria-checked={checked}
       aria-label={label}
       onClick={() => onChange(!checked)}
-      className={cn("relative h-7 w-12 shrink-0 rounded-full transition-colors cursor-pointer", checked ? "bg-plum" : "bg-line")}
+      className={cn("relative h-7 w-12 shrink-0 rounded-full transition-colors cursor-pointer", checked ? "bg-lilac-500" : "bg-line")}
     >
       <motion.span layout transition={{ type: "spring", stiffness: 500, damping: 30 }} className={cn("absolute top-1 h-5 w-5 rounded-full bg-white shadow", checked ? "right-1" : "left-1")} />
     </button>
@@ -139,7 +139,7 @@ export function Toggle({ checked, onChange, label }: { checked: boolean; onChang
 }
 
 /* ---------------- Progress ---------------- */
-export function ProgressRing({ value, size = 120, stroke = 12, color = "#A99BD8", track = "#EEEAFB", children }: { value: number; size?: number; stroke?: number; color?: string; track?: string; children?: ReactNode }) {
+export function ProgressRing({ value, size = 120, stroke = 12, color = "#6A5ABD", track = "#EFECFA", children }: { value: number; size?: number; stroke?: number; color?: string; track?: string; children?: ReactNode }) {
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   const v = Math.max(0, Math.min(1, value));
@@ -160,9 +160,9 @@ export function ProgressRing({ value, size = 120, stroke = 12, color = "#A99BD8"
   );
 }
 
-export function ProgressBar({ value, color = "bg-plum", className }: { value: number; color?: string; className?: string }) {
+export function ProgressBar({ value, color = "bg-lilac-500", className }: { value: number; color?: string; className?: string }) {
   return (
-    <div className={cn("h-2.5 w-full overflow-hidden rounded-full bg-lavender-soft", className)}>
+    <div className={cn("h-2 w-full overflow-hidden rounded-full bg-sunken", className)}>
       <motion.div
         className={cn("h-full rounded-full", color)}
         initial={{ width: 0 }}
@@ -174,7 +174,7 @@ export function ProgressBar({ value, color = "bg-plum", className }: { value: nu
 }
 
 /* ---------------- Satisfying checkbox ---------------- */
-export function CheckCircle({ checked, onClick, label, color = "#A99BD8", size = 34, half }: { checked: boolean; onClick: () => void; label: string; color?: string; size?: number; half?: boolean }) {
+export function CheckCircle({ checked, onClick, label, color = "#3B6E55", size = 34, half }: { checked: boolean; onClick: () => void; label: string; color?: string; size?: number; half?: boolean }) {
   return (
     <motion.button
       type="button"
@@ -188,7 +188,7 @@ export function CheckCircle({ checked, onClick, label, color = "#A99BD8", size =
     >
       <motion.span
         className="absolute inset-0 rounded-full border-[2.5px]"
-        animate={{ backgroundColor: checked ? color : "rgba(255,255,255,0)", borderColor: checked ? color : "#DCD6F7", scale: checked ? [1, 1.18, 1] : 1 }}
+        animate={{ backgroundColor: checked ? color : "rgba(255,255,255,0)", borderColor: checked ? color : "#E7E2DA", scale: checked ? [1, 1.18, 1] : 1 }}
         transition={{ duration: 0.35 }}
       />
       <AnimatePresence>
@@ -198,13 +198,13 @@ export function CheckCircle({ checked, onClick, label, color = "#A99BD8", size =
           </motion.span>
         )}
       </AnimatePresence>
-      {checked && half && <span className="absolute -right-1 -bottom-1 rounded-full bg-butter px-1 text-[9px] font-extrabold text-ink">min</span>}
+      {checked && half && <span className="absolute -right-1 -bottom-1 rounded-full bg-sage-100 px-1 text-[9px] font-bold text-sage-700">min</span>}
     </motion.button>
   );
 }
 
 /* ---------------- Confetti burst (petals!) ---------------- */
-const BURST_COLORS = ["#F7C4D8", "#DCD6F7", "#FFE08A", "#CDEBDA", "#A99BD8"];
+const BURST_COLORS = ["#6A5ABD", "#DCD6F7", "#F6DDE6", "#7FB596"];
 export function Burst({ show, count = 12 }: { show: boolean; count?: number }) {
   const reduce = useReducedMotion();
   if (reduce) return null;
@@ -263,9 +263,9 @@ export function Sheet({ open, onClose, title, children, footer, wide }: { open: 
     <AnimatePresence>
       {open && (
         <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby={id}>
-          <motion.div className="absolute inset-0 bg-[#373447]/30 backdrop-blur-[2px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
+          <motion.div className="absolute inset-0 bg-[#26222F]/30 backdrop-blur-[2px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
           <motion.div
-            className={cn("relative flex max-h-[92dvh] w-full flex-col rounded-t-[28px] bg-cream shadow-lift sm:rounded-[28px]", wide ? "sm:max-w-2xl" : "sm:max-w-lg")}
+            className={cn("relative flex max-h-[92dvh] w-full flex-col rounded-t-3xl bg-paper shadow-lift sm:rounded-3xl", wide ? "sm:max-w-2xl" : "sm:max-w-lg")}
             initial={{ y: 60, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 60, opacity: 0 }}
@@ -273,7 +273,7 @@ export function Sheet({ open, onClose, title, children, footer, wide }: { open: 
           >
             <div className="mx-auto mt-2.5 h-1.5 w-10 rounded-full bg-line sm:hidden" />
             <div className="flex items-center justify-between gap-3 px-6 pt-4 pb-2">
-              <h2 id={id} className="text-xl font-semibold">{title}</h2>
+              <h2 id={id} className="text-[22px]">{title}</h2>
               <IconButton icon={X} label="Close" onClick={onClose} />
             </div>
             <div className="flex-1 overflow-y-auto px-6 pb-4">{children}</div>
@@ -306,9 +306,9 @@ export function ConfirmSheet({ open, onClose, onConfirm, title, message, confirm
 /* ---------------- Empty / loading ---------------- */
 export function EmptyState({ art, title, message, action }: { art?: ReactNode; title: string; message: string; action?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center rounded-[22px] border-2 border-dashed border-line px-6 py-10 text-center">
+    <div className="flex flex-col items-center rounded-2xl border border-dashed border-line bg-white/50 px-6 py-10 text-center">
       {art}
-      <h3 className="mt-3 text-lg font-semibold">{title}</h3>
+      <h3 className="mt-3 text-xl">{title}</h3>
       <p className="mt-1 max-w-xs text-sm text-ink-soft">{message}</p>
       {action && <div className="mt-5">{action}</div>}
     </div>
@@ -316,14 +316,14 @@ export function EmptyState({ art, title, message, action }: { art?: ReactNode; t
 }
 
 export function Skeleton({ className }: { className?: string }) {
-  return <div className={cn("animate-pulse rounded-[22px] bg-lavender-soft", className)} />;
+  return <div className={cn("animate-pulse rounded-2xl bg-sunken", className)} />;
 }
 
 export function PageHeader({ title, subtitle, action }: { title: string; subtitle?: string; action?: ReactNode }) {
   return (
     <div className="mb-6 flex items-end justify-between gap-4">
       <div>
-        <h1 className="text-[28px] font-semibold leading-tight sm:text-3xl">{title}</h1>
+        <h1 className="text-[32px] leading-tight sm:text-4xl">{title}</h1>
         {subtitle && <p className="mt-1 text-ink-soft">{subtitle}</p>}
       </div>
       {action}

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Smartphone } from "lucide-react";
 import { useStore } from "@/lib/store";
-import { Bloomie, Cloud, Flower, Sparkle } from "./illustrations";
+import { BloomLogo } from "./illustrations";
 import { Button, Field, Input, cn } from "./ui";
 
 export function AuthScreen() {
@@ -40,22 +40,16 @@ export function AuthScreen() {
 
   return (
     <div className="relative grid min-h-dvh place-items-center overflow-hidden bg-cream px-5 py-10">
-      <Cloud size={140} className="absolute -left-8 top-10" />
-      <Cloud size={100} className="absolute -right-4 top-32" />
-      <Sparkle size={16} color="#FFE08A" className="absolute left-1/3 top-16" />
-      <div className="absolute bottom-0 left-0 right-0 flex justify-around opacity-80">
-        {[0, 1, 2, 3, 4, 5, 6].map((i) => <Flower key={i} size={26 + (i % 3) * 6} variant={i} hue={i + 1} />)}
-      </div>
 
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="relative w-full max-w-sm">
         <div className="mb-6 flex flex-col items-center text-center">
-          <Bloomie size={100} mood="wave" />
+          <BloomLogo size={72} />
           <h1 className="mt-3 text-3xl font-semibold">Welcome to Bloom</h1>
           <p className="mt-1 text-ink-soft">Small steps, little by little.</p>
         </div>
 
-        <div className="rounded-[26px] bg-white p-6 shadow-lift">
-          <div className="mb-5 grid grid-cols-2 rounded-full bg-lavender-soft p-1">
+        <div className="rounded-2xl bg-white p-6 shadow-lift">
+          <div className="mb-5 grid grid-cols-2 rounded-full bg-sunken p-1">
             {(["signin", "signup"] as const).map((m) => (
               <button
                 key={m}
@@ -79,8 +73,8 @@ export function AuthScreen() {
             <Field label="Password" htmlFor="au-pw">
               <Input id="au-pw" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete={mode === "signin" ? "current-password" : "new-password"} />
             </Field>
-            {error && <p role="alert" className="rounded-2xl bg-pink-soft px-4 py-2.5 text-sm font-semibold text-[#9c3d66]">{error}</p>}
-            {notice && <p className="rounded-2xl bg-mint-soft px-4 py-2.5 text-sm font-semibold text-[#2f6b4f]">{notice}</p>}
+            {error && <p role="alert" className="rounded-2xl bg-blush-100 px-4 py-2.5 text-sm font-semibold text-blush-700">{error}</p>}
+            {notice && <p className="rounded-2xl bg-sage-100 px-4 py-2.5 text-sm font-semibold text-sage-700">{notice}</p>}
             <Button type="submit" className="w-full" size="lg" loading={busy}>
               {mode === "signin" ? "Sign in" : "Create my garden"}
             </Button>

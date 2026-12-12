@@ -1,28 +1,49 @@
 @import "tailwindcss";
 
+/*
+ * Bloom brand palette. Neutrals do most of the work, lilac is the one brand
+ * colour, sage means "done", blush means "celebrate". Legacy names
+ * (lavender, pink, butter, mint, cream, plum) are kept as aliases so older
+ * screens fall into the same restrained palette.
+ */
 @theme {
-  --color-lavender: #dcd6f7;
-  --color-lavender-soft: #eeeafb;
-  --color-pink: #f7dce8;
-  --color-pink-soft: #fbedf3;
-  --color-butter: #fff0c2;
-  --color-butter-soft: #fff7df;
-  --color-mint: #d8eee3;
-  --color-mint-soft: #ebf7f1;
-  --color-cream: #fffcf7;
-  --color-ink: #373447;
-  --color-ink-soft: #6f6a85;
-  --color-ink-faint: #a29db5;
-  --color-plum: #a99bd8;
-  --color-plum-deep: #7f6fc0;
-  --color-line: #efe9e0;
+  --color-paper: #faf8f5;
+  --color-surface: #ffffff;
+  --color-sunken: #f3f0eb;
+  --color-line: #e7e2da;
+  --color-ink: #26222f;
+  --color-ink-soft: #5f5a6e;
+  --color-ink-faint: #8a8598;
 
-  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
-  --font-sans: "Nunito", ui-rounded, system-ui, sans-serif;
+  --color-lilac-100: #efecfa;
+  --color-lilac-200: #dcd6f7;
+  --color-lilac-500: #6a5abd;
+  --color-lilac-700: #4b3d96;
+  --color-sage-100: #e1eee6;
+  --color-sage-500: #7fb596;
+  --color-sage-700: #3b6e55;
+  --color-blush-100: #f6dde6;
+  --color-blush-700: #94405f;
 
-  --radius-card: 22px;
-  --shadow-soft: 0 1px 2px rgba(55, 52, 71, 0.04), 0 6px 20px -8px rgba(55, 52, 71, 0.12);
-  --shadow-lift: 0 2px 4px rgba(55, 52, 71, 0.05), 0 14px 32px -12px rgba(55, 52, 71, 0.2);
+  /* legacy aliases */
+  --color-cream: #faf8f5;
+  --color-lavender: #efecfa;
+  --color-lavender-soft: #f3f0eb;
+  --color-pink: #f6dde6;
+  --color-pink-soft: #f3f0eb;
+  --color-butter: #f3f0eb;
+  --color-butter-soft: #f3f0eb;
+  --color-mint: #e1eee6;
+  --color-mint-soft: #e1eee6;
+  --color-plum: #6a5abd;
+  --color-plum-deep: #4b3d96;
+
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
+
+  --radius-card: 16px;
+  --shadow-soft: 0 1px 2px rgba(38, 34, 47, 0.06), 0 4px 16px rgba(38, 34, 47, 0.05);
+  --shadow-lift: 0 2px 4px rgba(38, 34, 47, 0.06), 0 12px 32px -8px rgba(38, 34, 47, 0.16);
 }
 
 html {
@@ -30,22 +51,30 @@ html {
 }
 
 body {
-  background: var(--color-cream);
+  background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-weight: 500;
   -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4, .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.01em;
+  font-weight: 500;
+  letter-spacing: -0.015em;
 }
 
-/* Comfortable focus ring everywhere */
+/* Section headings in the sans for a calmer rhythm */
+.font-heading {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
 :focus-visible {
-  outline: 2.5px solid var(--color-plum);
+  outline: 2px solid var(--color-lilac-500);
   outline-offset: 2px;
-  border-radius: 12px;
+  border-radius: 10px;
 }
 
 .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }

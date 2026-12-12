@@ -58,8 +58,8 @@ export default function HabitsPage() {
 
       {/* quick add */}
       <form onSubmit={quickAdd} className="mb-2">
-        <div className="flex items-center gap-2 rounded-[22px] bg-white p-2 pl-4 shadow-soft focus-within:ring-2 focus-within:ring-lavender">
-          <Zap size={18} className="shrink-0 text-[#e0a526]" />
+        <div className="flex items-center gap-2 rounded-2xl bg-white p-2 pl-4 shadow-soft focus-within:ring-2 focus-within:ring-lilac-200">
+          <Zap size={18} className="shrink-0 text-lilac-500" />
           <input
             value={quick}
             onChange={(e) => { setQuick(e.target.value); setQuickError(null); }}
@@ -68,17 +68,17 @@ export default function HabitsPage() {
             maxLength={90}
             className="h-10 min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-ink-faint"
           />
-          <button type="button" aria-label="More options" title="More options" onClick={() => { setPreset(quick.trim() ? { name: quick.trim() } : undefined); setFormOpen(true); }} className="grid h-10 w-10 place-items-center rounded-full text-ink-soft hover:bg-lavender-soft cursor-pointer">
+          <button type="button" aria-label="More options" title="More options" onClick={() => { setPreset(quick.trim() ? { name: quick.trim() } : undefined); setFormOpen(true); }} className="grid h-10 w-10 place-items-center rounded-full text-ink-soft hover:bg-sunken cursor-pointer">
             <SlidersHorizontal size={18} />
           </button>
           <Button type="submit" size="sm" className="h-10">Add</Button>
         </div>
-        {quickError && <p role="alert" className="mt-1.5 pl-4 text-xs font-semibold text-[#c25584]">{quickError}</p>}
+        {quickError && <p role="alert" className="mt-1.5 pl-4 text-xs font-semibold text-blush-700">{quickError}</p>}
       </form>
       <div className="mb-6" />
 
       {data.habits.some((h) => h.paused) && (
-        <div className="mb-5 inline-grid grid-cols-2 rounded-full bg-lavender-soft p-1">
+        <div className="mb-5 inline-grid grid-cols-2 rounded-full bg-sunken p-1">
           {(["active", "paused"] as Filter[]).map((f) => (
             <button key={f} onClick={() => setFilter(f)} className={cn("rounded-full px-4 py-1.5 text-sm font-bold capitalize transition cursor-pointer", filter === f ? "bg-white shadow-soft" : "text-ink-soft")}>
               {f}
@@ -105,7 +105,7 @@ export default function HabitsPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: Math.min(i * 0.03, 0.3) }}
                 onClick={() => setOpen(h)}
-                className={cn("rounded-[22px] bg-white p-4 text-left shadow-soft transition hover:shadow-lift cursor-pointer", h.paused && "opacity-70")}
+                className={cn("rounded-2xl bg-white p-4 text-left shadow-soft transition hover:shadow-lift cursor-pointer", h.paused && "opacity-70")}
               >
                 <div className="flex items-center gap-3">
                   <span className={cn("grid h-11 w-11 shrink-0 place-items-center rounded-2xl", c.chip)}><Icon size={20} /></span>
@@ -114,9 +114,9 @@ export default function HabitsPage() {
                     <p className="text-xs font-semibold text-ink-soft">{h.category === "custom" && h.customCategory ? h.customCategory : c.label} · {frequencyLabel(h)}</p>
                   </div>
                   {h.paused ? (
-                    <span className="rounded-full bg-butter px-2.5 py-1 text-[11px] font-extrabold">Paused</span>
+                    <span className="rounded-full bg-butter px-2.5 py-1 text-[11px] font-bold">Paused</span>
                   ) : s.value > 0 ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-butter-soft px-2.5 py-1 text-xs font-extrabold text-[#9a7413]"><Flame size={13} />{s.value}</span>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-sunken px-2.5 py-1 text-xs font-bold text-lilac-700"><Flame size={13} />{s.value}</span>
                   ) : null}
                 </div>
                 <div className="mt-4">
@@ -127,8 +127,8 @@ export default function HabitsPage() {
                       return (
                         <div key={d} className="flex flex-col items-center gap-1">
                           <span
-                            className={cn("h-6 w-6 rounded-lg transition", !comp && (due ? "bg-[#F3EFE8]" : "bg-transparent border border-dashed border-line"))}
-                            style={comp ? { background: comp.level === "min" ? `color-mix(in srgb, ${c.dot} 50%, white)` : c.dot } : undefined}
+                            className={cn("h-6 w-6 rounded-lg transition", !comp && (due ? "bg-sunken" : "bg-transparent border border-dashed border-line"))}
+                            style={comp ? { background: comp.level === "min" ? "#E1EEE6" : "#7FB596" } : undefined}
                           />
                           <span className={cn("text-[10px] font-bold", d === today ? "text-ink" : "text-ink-faint")}>{WEEKDAY_LETTER[weekdayOf(d)]}</span>
                         </div>
@@ -148,7 +148,7 @@ export default function HabitsPage() {
         whileTap={{ scale: 0.9 }}
         onClick={() => { setPreset(undefined); setFormOpen(true); }}
         aria-label="New habit"
-        className="fixed bottom-24 right-5 z-20 grid h-14 w-14 place-items-center rounded-full bg-[#CFC5F3] text-ink shadow-lift sm:hidden cursor-pointer"
+        className="fixed bottom-24 right-5 z-20 grid h-14 w-14 place-items-center rounded-full bg-lilac-500 text-white shadow-lift sm:hidden cursor-pointer"
       >
         <Plus size={24} />
       </motion.button>

@@ -139,7 +139,7 @@ export function HabitForm({ open, onClose, habit, preset }: { open: boolean; onC
                 aria-label={k}
                 aria-pressed={d.icon === k}
                 onClick={() => set("icon", k)}
-                className={cn("grid aspect-square place-items-center rounded-xl transition cursor-pointer", d.icon === k ? cn(CATEGORIES[d.category].chip, "ring-2 ring-plum") : "bg-white hover:bg-lavender-soft")}
+                className={cn("grid aspect-square place-items-center rounded-xl transition cursor-pointer", d.icon === k ? cn(CATEGORIES[d.category].chip, "ring-2 ring-plum") : "bg-white hover:bg-sunken")}
               >
                 <I size={18} />
               </button>
@@ -157,7 +157,7 @@ export function HabitForm({ open, onClose, habit, preset }: { open: boolean; onC
         </div>
 
         <Field label="How often?" error={errors.days}>
-          <div className="grid grid-cols-3 rounded-full bg-lavender-soft p-1">
+          <div className="grid grid-cols-3 rounded-full bg-sunken p-1">
             {([["daily", "Every day"], ["weekdays", "Specific days"], ["weekly", "X per week"]] as const).map(([k, l]) => (
               <button key={k} type="button" onClick={() => set("freqType", k)} className={cn("rounded-full py-2 text-sm font-bold transition cursor-pointer", d.freqType === k ? "bg-white shadow-soft" : "text-ink-soft")}>
                 {l}
@@ -184,9 +184,9 @@ export function HabitForm({ open, onClose, habit, preset }: { open: boolean; onC
           )}
           {d.freqType === "weekly" && (
             <div className="mt-3 flex items-center gap-4 rounded-2xl bg-white p-3 shadow-soft">
-              <button type="button" aria-label="Fewer" onClick={() => set("timesPerWeek", Math.max(1, d.timesPerWeek - 1))} className="grid h-9 w-9 place-items-center rounded-full bg-lavender-soft cursor-pointer"><Minus size={16} /></button>
+              <button type="button" aria-label="Fewer" onClick={() => set("timesPerWeek", Math.max(1, d.timesPerWeek - 1))} className="grid h-9 w-9 place-items-center rounded-full bg-sunken cursor-pointer"><Minus size={16} /></button>
               <span className="flex-1 text-center font-display text-lg">{d.timesPerWeek}× a week, any days</span>
-              <button type="button" aria-label="More" onClick={() => set("timesPerWeek", Math.min(7, d.timesPerWeek + 1))} className="grid h-9 w-9 place-items-center rounded-full bg-lavender-soft cursor-pointer"><Plus size={16} /></button>
+              <button type="button" aria-label="More" onClick={() => set("timesPerWeek", Math.min(7, d.timesPerWeek + 1))} className="grid h-9 w-9 place-items-center rounded-full bg-sunken cursor-pointer"><Plus size={16} /></button>
             </div>
           )}
         </Field>
@@ -205,7 +205,7 @@ export function HabitForm({ open, onClose, habit, preset }: { open: boolean; onC
 
         {data.goals.length > 0 && (
           <Field label="Connect to a goal" htmlFor="hf-goal" optional>
-            <select id="hf-goal" value={d.goalId} onChange={(e) => set("goalId", e.target.value)} className="w-full rounded-2xl border-2 border-line bg-cream px-4 py-3 text-[15px] outline-none focus:border-plum">
+            <select id="hf-goal" value={d.goalId} onChange={(e) => set("goalId", e.target.value)} className="w-full rounded-2xl border border-line bg-cream px-4 py-3 text-[15px] outline-none focus:border-plum">
               <option value="">No goal</option>
               {data.goals.map((g) => <option key={g.id} value={g.id}>{g.emoji} {g.title}</option>)}
             </select>

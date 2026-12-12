@@ -46,7 +46,7 @@ export function HabitDetail({ habit, onClose }: { habit: Habit | null; onClose: 
               <p>{frequencyLabel(live)}{live.reminderOn && live.reminderTime ? ` · reminder ${formatTime(live.reminderTime)}` : ""}</p>
               <p>Since {prettyDate(live.startDate, { month: "short", day: "numeric", year: "numeric" })}</p>
             </div>
-            {live.paused && <span className="ml-auto rounded-full bg-butter px-3 py-1 text-xs font-extrabold">Paused</span>}
+            {live.paused && <span className="ml-auto rounded-full bg-butter px-3 py-1 text-xs font-bold">Paused</span>}
           </div>
 
           {live.description && <p className="rounded-2xl bg-white p-4 text-ink-soft shadow-soft">{live.description}</p>}
@@ -57,16 +57,16 @@ export function HabitDetail({ habit, onClose }: { habit: Habit | null; onClose: 
                 <button
                   onClick={() => { if (!doneToday) { actions.toggleCompletion(live.id, today, "min"); toast("The tiny version still counts!", "🌱"); } }}
                   disabled={doneToday || live.paused}
-                  className="rounded-2xl bg-butter-soft p-4 text-left transition enabled:hover:bg-butter enabled:cursor-pointer"
+                  className="rounded-2xl bg-sunken p-4 text-left transition enabled:hover:bg-butter enabled:cursor-pointer"
                 >
-                  <p className="text-xs font-extrabold uppercase tracking-wide text-[#9a7413]">Minimum version</p>
+                  <p className="text-xs font-bold uppercase tracking-wide text-lilac-700">Minimum version</p>
                   <p className="mt-1 font-bold">{live.minVersion}</p>
                   {!doneToday && !live.paused && <p className="mt-1 text-xs text-ink-soft">Tap to log the tiny version for today</p>}
                 </button>
               )}
               {live.fullVersion && (
-                <div className="rounded-2xl bg-mint-soft p-4">
-                  <p className="text-xs font-extrabold uppercase tracking-wide text-[#3d7a5c]">Full version</p>
+                <div className="rounded-2xl bg-sage-100 p-4">
+                  <p className="text-xs font-bold uppercase tracking-wide text-sage-700">Full version</p>
                   <p className="mt-1 font-bold">{live.fullVersion}</p>
                 </div>
               )}
@@ -74,12 +74,12 @@ export function HabitDetail({ habit, onClose }: { habit: Habit | null; onClose: 
           )}
 
           <div className="grid grid-cols-3 gap-2">
-            <Stat icon={<Flame size={18} className="text-[#e0a526]" />} value={`${streak.value}`} label={`${streak.unit} streak`} />
+            <Stat icon={<Flame size={18} className="text-lilac-500" />} value={`${streak.value}`} label={`${streak.unit} streak`} />
             <Stat icon={<Trophy size={18} className="text-plum-deep" />} value={`${best}`} label="best" />
-            <Stat icon={<CalendarDays size={18} className="text-[#5aa883]" />} value={`${total}`} label="times done" />
+            <Stat icon={<CalendarDays size={18} className="text-sage-700" />} value={`${total}`} label="times done" />
           </div>
 
-          <div className="flex items-center gap-4 rounded-[22px] bg-white p-4 shadow-soft">
+          <div className="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-soft">
             <ProgressRing value={rate ?? 0} size={68} stroke={8} color={cat.dot}>
               <span className="font-display text-sm font-semibold">{rate === null ? "–" : `${Math.round(rate * 100)}%`}</span>
             </ProgressRing>
@@ -93,7 +93,7 @@ export function HabitDetail({ habit, onClose }: { habit: Habit | null; onClose: 
             </div>
           </div>
 
-          <div className="rounded-[22px] bg-white p-4 shadow-soft">
+          <div className="rounded-2xl bg-white p-4 shadow-soft">
             <MonthCalendar
               marks={marks}
               color={cat.dot}
@@ -104,7 +104,7 @@ export function HabitDetail({ habit, onClose }: { habit: Habit | null; onClose: 
           </div>
 
           {goal && (
-            <p className="flex items-center gap-2 rounded-2xl bg-lavender-soft px-4 py-3 text-sm font-bold">
+            <p className="flex items-center gap-2 rounded-2xl bg-sunken px-4 py-3 text-sm font-bold">
               <Link2 size={16} /> Helps with: {goal.emoji} {goal.title}
             </p>
           )}

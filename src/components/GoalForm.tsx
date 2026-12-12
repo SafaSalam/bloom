@@ -72,7 +72,7 @@ export function GoalForm({ open, onClose, goal, onSaved }: { open: boolean; onCl
           <Field label="Icon">
             <div className="grid grid-cols-6 gap-1 sm:grid-cols-12">
               {GOAL_EMOJIS.map((em) => (
-                <button key={em} type="button" aria-pressed={emoji === em} onClick={() => setEmoji(em)} className={cn("grid h-10 w-10 place-items-center rounded-xl text-xl transition cursor-pointer", emoji === em ? "bg-lavender ring-2 ring-plum" : "bg-white hover:bg-lavender-soft")}>
+                <button key={em} type="button" aria-pressed={emoji === em} onClick={() => setEmoji(em)} className={cn("grid h-10 w-10 place-items-center rounded-xl text-xl transition cursor-pointer", emoji === em ? "bg-lavender ring-2 ring-plum" : "bg-white hover:bg-sunken")}>
                   {em}
                 </button>
               ))}
@@ -109,9 +109,9 @@ export function GoalForm({ open, onClose, goal, onSaved }: { open: boolean; onCl
             <div className="space-y-2">
               {milestones.map((m, i) => (
                 <div key={i} className="flex items-center gap-2">
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-lavender text-xs font-extrabold">{i + 1}</span>
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-lavender text-xs font-bold">{i + 1}</span>
                   <Input value={m} placeholder={i === 0 ? "e.g. Set up Fiverr profile" : "Next milestone"} maxLength={140} onChange={(e) => setMilestones(milestones.map((x, j) => (j === i ? e.target.value : x)))} />
-                  <button type="button" aria-label="Remove milestone" onClick={() => setMilestones(milestones.filter((_, j) => j !== i))} className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-ink-faint hover:bg-pink-soft cursor-pointer"><X size={16} /></button>
+                  <button type="button" aria-label="Remove milestone" onClick={() => setMilestones(milestones.filter((_, j) => j !== i))} className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-ink-faint hover:bg-sunken cursor-pointer"><X size={16} /></button>
                 </div>
               ))}
               <div className="flex flex-wrap gap-2 pt-1">
