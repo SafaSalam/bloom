@@ -1,131 +1,81 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { ChevronRight, Flame, Lock, Moon, Plus } from "lucide-react";
+import { useMemo } from "react";
+import { motion } from "framer-motion";
+import { Compass, Flame, Plus } from "lucide-react";
 import { useStore } from "@/lib/store";
-import { fromKey, prettyDate } from "@/lib/date";
-import { isScheduled, showUpStreak } from "@/lib/stats";
+import { greeting, prettyDate } from "@/lib/date";
+import { showUpStreak } from "@/lib/stats";
+import { activeEnrollments } from "@/lib/programs";
 import { useRevealed } from "@/lib/reveals";
-import type { Habit } from "@/lib/types";
-import { DayCard, DayRow, FlowerMark } from "@/components/DayCard";
-import { MonthGrid } from "@/components/MonthGrid";
-import { HabitDetail } from "@/components/HabitDetail";
-import { HabitForm } from "@/components/HabitForm";
-import { Priorities } from "@/components/Priorities";
-import { Seedling } from "@/components/illustrations";
-import { Button, EmptyState } from "@/components/ui";
+import { ProgramCard } from "@/components/ProgramCard";
+import { Pip, PipSays } from "@/components/Pip";
 
-export default function HomePage() {
+export default function TodayPage() {
   const { data, today } = useStore();
-  const [selected, setSelected] = useState(today);
-  const [month, setMonth] = useState(() => ({ y: fromKey(today).getFullYear(), m: fromKey(today).getMonth() }));
-  const [focusId, setFocusId] = useState<string | null>(null);
-  const [open, setOpen] = useState<Habit | null>(null);
-  const [adding, setAdding] = useState(false);
-  const { revealed, reveal } = useRevealed(selected);
-
-  useEffect(() => setFocusId(null), [selected]);
-
-  const isFuture = selected > today;
-  const isToday = selected === today;
-  const isDone = (id: string) => data.completions.some((c) => c.habitId === id && c.date === selected);
-
-  const habits = useMemo(
-    () =>
-      data.habits
-        .filter((h) => isScheduled(h, selected, data.completions))
-        .sort((a, b) => (a.reminderTime ?? "99").localeCompare(b.reminderTime ?? "99") || a.position - b.position),
-    [data.habits, data.completions, selected],
-  );
-  const doneCount = habits.filter((h) => isDone(h.id)).length;
-  const allDone = habits.length > 0 && doneCount === habits.length;
-  const featured = habits.find((h) => h.id === focusId && !isDone(h.id)) ?? habits.find((h) => !isDone(h.id)) ?? null;
-  const rest = habits.filter((h) => h !== featured);
+  const { revealed, reveal } = useRevealed(today);
+  const states = useMemo(() => activeEnrollments(data, today), [data, today]);
+  const running = states.filter((s) => !s.finished);
+  const left = running.filter((s) => !s.doneToday).length;
   const streak = showUpStreak(data, today);
+  const name = data.profile?.name || "friend";
+  const allDone = running.length > 0 && left === 0;
 
-  const dayProgress = (d: string) => {
-    if (d > today) return null;
-    const hs = data.habits.filter((h) => isScheduled(h, d, data.completions));
-    if (!hs.length) return null;
-    return hs.filter((h) => data.completions.some((c) => c.habitId === h.id && c.date === d)).length / hs.length;
-  };
-
-  const pickDay = (d: string) => {
-    setSelected(d);
-    const k = fromKey(d);
-    setMonth({ y: k.getFullYear(), m: k.getMonth() });
-  };
+  const line =
+    states.length === 0
+      ? `Hi ${name}! Pick a program and I'll hide one little task for you each day.`
+      : allDone
+        ? "All your cards are done today. I'm so proud of you!"
+        : `${greeting()}, ${name}! ${left === 1 ? "One card is" : `${left} cards are`} waiting for you.`;
 
   return (
     <div className="mx-auto max-w-xl">
-      <header className="mb-4 flex items-end justify-between gap-3">
+      <header className="mb-5 flex items-center justify-between">
         <div>
-          <p className="text-[13px] font-semibold text-ink-soft">{prettyDate(today, { weekday: "long" })}, {fromKey(today).getDate()}</p>
-          <h1 className="text-[34px] leading-10">{fromKey(today).toLocaleDateString(undefined, { month: "long" })}</h1>
+          <p className="text-[13px] font-bold text-ink-soft">{prettyDate(today, { weekday: "long", month: "long", day: "numeric" })}</p>
+          <h1 className="text-[34px] leading-10">Today</h1>
         </div>
-        <span className="mb-1 inline-flex items-center gap-1 rounded-full bg-lilac-100 px-3 py-1.5 text-sm font-bold text-lilac-700" title="Days in a row you showed up">
-          <Flame size={15} strokeWidth={2.2} /> {streak}
+        <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-sm font-bold text-[#C8693F] shadow-soft" title="Days in a row you showed up">
+          <Flame size={16} strokeWidth={2.4} fill="#F8D3BC" /> {streak}
         </span>
       </header>
 
-      <MonthGrid month={month} onMonth={setMonth} selected={selected} today={today} onSelect={pickDay} progress={dayProgress} />
+      <section className="relative mb-6 flex items-end gap-2 overflow-hidden rounded-3xl bg-lilac-100 px-4 pt-5">
+        <Snow />
+        <Pip size={92} mood={allDone ? "cheer" : states.length === 0 ? "wave" : "happy"} className="relative -mb-1 shrink-0" />
+        <motion.div key={line} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="relative mb-6 flex-1">
+          <PipSays>{line}</PipSays>
+        </motion.div>
+      </section>
 
-      <AnimatePresence mode="wait">
-        <motion.section key={selected} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.18 }} className="mt-6">
-          <div className="mb-3 flex items-baseline justify-between gap-4">
-            <h2 className="font-heading text-[17px]">{isToday ? "Today's card" : prettyDate(selected, { weekday: "long", month: "short", day: "numeric" })}</h2>
-            {!isFuture && habits.length > 0 && <span className="text-[13px] font-semibold text-ink-soft">{doneCount} of {habits.length} done</span>}
-          </div>
-
-          {data.habits.length === 0 ? (
-            <EmptyState art={<Seedling size={96} />} title="No habits yet" message="Add one small habit. Each day it becomes a card to scratch." action={<Button icon={Plus} onClick={() => setAdding(true)}>Add a habit</Button>} />
-          ) : habits.length === 0 ? (
-            <p className="rounded-2xl border border-dashed border-line py-10 text-center text-ink-soft">A free day. Rest is part of growing too.</p>
-          ) : isFuture ? (
-            <div className="flex min-h-[160px] flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-line text-ink-soft">
-              <Lock size={18} />
-              <span className="text-sm font-bold">{habits.length} card{habits.length > 1 ? "s" : ""} open on {prettyDate(selected, { weekday: "long" })}</span>
-            </div>
-          ) : (
-            <div className="space-y-2">
-              <AnimatePresence mode="popLayout">
-                {allDone ? (
-                  <motion.div key="done" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} className="relative mb-3 overflow-hidden rounded-2xl bg-blush-100 p-5">
-                    <div className="absolute right-4 top-4"><FlowerMark size={52} color="#94405F" center="#F6DDE6" /></div>
-                    <p className="text-[13px] font-semibold text-blush-700">{isToday ? "Day complete" : "All done that day"}</p>
-                    <h3 className="mt-1 max-w-[16rem] text-[22px] leading-7">
-                      {isToday && streak > 1 ? `${streak}-day streak. Your garden grew a bloom.` : "Every card done. Lovely work."}
-                    </h3>
-                    <Link href="/garden" className="mt-4 inline-flex h-10 items-center rounded-full bg-white px-4 text-sm font-bold text-ink">See garden</Link>
-                  </motion.div>
-                ) : featured ? (
-                  <motion.div key={featured.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.22 }} className="mb-3">
-                    <DayCard habit={featured} date={selected} revealed={revealed.includes(featured.id)} onReveal={() => reveal(featured.id)} onOpen={() => setOpen(featured)} />
-                  </motion.div>
-                ) : null}
-              </AnimatePresence>
-              {rest.map((h) => (
-                <DayRow key={h.id} habit={h} date={selected} revealed={revealed.includes(h.id)} onFocus={() => setFocusId(h.id)} onOpen={() => setOpen(h)} />
-              ))}
-            </div>
-          )}
-
-          <div className="mt-8">
-            <Priorities date={selected} />
-          </div>
-        </motion.section>
-      </AnimatePresence>
-
-      <Link href="/checkin" className="mt-4 flex items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3.5 text-[15px] font-bold transition hover:bg-sunken">
-        <span className="grid h-9 w-9 place-items-center rounded-[10px] bg-sunken text-ink-soft"><Moon size={17} /></span>
-        <span className="flex-1">Evening check-in</span>
-        <ChevronRight size={16} className="text-ink-faint" />
-      </Link>
-
-      <HabitDetail habit={open} onClose={() => setOpen(null)} />
-      <HabitForm open={adding} onClose={() => setAdding(false)} />
+      {states.length === 0 ? (
+        <Link href="/explore/" className="flex items-center justify-center gap-2 rounded-full bg-lilac-500 py-3.5 font-bold text-white">
+          <Compass size={18} /> Explore programs
+        </Link>
+      ) : (
+        <div className="space-y-4">
+          {states.map((s) => (
+            <ProgramCard key={s.enrollment.id} s={s} revealed={revealed.includes(s.enrollment.id)} onReveal={() => reveal(s.enrollment.id)} />
+          ))}
+          <Link href="/explore/" className="flex items-center justify-center gap-2 rounded-3xl border-2 border-dashed border-line py-4 text-sm font-bold text-ink-soft transition hover:border-lilac-200 hover:text-lilac-700">
+            <Plus size={16} /> Add another program
+          </Link>
+        </div>
+      )}
     </div>
+  );
+}
+
+/** Soft snowflake dots behind Pip. */
+function Snow() {
+  const dots = [[12, 18, 3], [28, 70, 2], [46, 30, 2.5], [62, 12, 2], [78, 44, 3], [90, 20, 2], [70, 75, 2], [95, 60, 2.5], [38, 55, 1.6]];
+  return (
+    <svg className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
+      {dots.map(([x, y, r], i) => (
+        <circle key={i} cx={`${x}%`} cy={`${y}%`} r={r} fill="#fff" opacity={0.8} />
+      ))}
+      <ellipse cx="18%" cy="100%" rx="30%" ry="14%" fill="#fff" opacity={0.6} />
+    </svg>
   );
 }

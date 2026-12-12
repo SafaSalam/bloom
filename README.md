@@ -40,7 +40,7 @@ Bloom works in two modes, chosen automatically:
 
 To enable cloud sync:
 
-1. Create a Supabase project and run `supabase/migrations/0001_bloom_schema.sql`
+1. Create a Supabase project and run `supabase/migrations/0001_bloom_schema.sql`, then `0002_programs.sql`
    in the SQL editor (tables, indexes, Row Level Security policies and a
    profile-on-signup trigger).
 2. Copy `.env.example` to `.env.local` and fill in the URL and anon key.

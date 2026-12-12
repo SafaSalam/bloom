@@ -84,6 +84,9 @@ export const CHEERS = [
   "Little steps, big you!",
   "Proud of you!",
   "A flower for your garden",
+  "Pip is doing a happy waddle!",
+  "Another card, scratched and done!",
+  "One more day, one more you.",
 ];
 
 export function pick<T>(arr: T[], seed?: number): T {

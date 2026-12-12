@@ -1,15 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { Pip } from "@/components/Pip";
 import { useEffect, useState } from "react";
 import { Bell, BellOff, ChevronRight, Cloud, CloudOff, Download, Flower2, LogOut, NotebookPen, RotateCcw, Smartphone } from "lucide-react";
 import { useStore } from "@/lib/store";
-import { FOCUS_AREAS } from "@/lib/meta";
-import { formatTime } from "@/lib/date";
 import { reminderDriver } from "@/lib/reminders";
-import type { FocusArea } from "@/lib/types";
 
-import { Button, Chip, ConfirmSheet, Field, Input, PageHeader, Toggle, cn } from "@/components/ui";
+import { Button, ConfirmSheet, Field, Input, PageHeader, Toggle, cn } from "@/components/ui";
 
 function Row({ icon: Icon, title, desc, children }: { icon: React.ElementType; title: string; desc?: string; children?: React.ReactNode }) {
   return (
@@ -28,7 +26,6 @@ export default function ProfilePage() {
   const { data, actions, auth, mode, email, toast, cloudAvailable } = useStore();
   const p = data.profile!;
   const [name, setName] = useState(p.name);
-  const [goal, setGoal] = useState(p.mainGoal);
   const [nameError, setNameError] = useState<string | null>(null);
   const [perm, setPerm] = useState<string>("unknown");
   const [confirmReset, setConfirmReset] = useState(false);
@@ -40,15 +37,11 @@ export default function ProfilePage() {
   const saveBasics = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return setNameError("Your name can't be empty.");
-    actions.updateProfile({ name: name.trim(), mainGoal: goal.trim() });
+    actions.updateProfile({ name: name.trim() });
     setNameError(null);
     toast("Saved!", "💜");
   };
 
-  const toggleFocus = (k: FocusArea) => {
-    const next = p.focusAreas.includes(k) ? p.focusAreas.filter((x) => x !== k) : [...p.focusAreas, k];
-    actions.updateProfile({ focusAreas: next });
-  };
 
   const askPermission = async () => {
     const ok = await reminderDriver().request();
@@ -66,14 +59,13 @@ export default function ProfilePage() {
     URL.revokeObjectURL(url);
   };
 
-  const withReminders = [...data.habits.filter((h) => h.reminderTime), ...data.goals.filter((g) => g.reminderTime && !g.completedAt)];
 
   return (
     <div className="mx-auto max-w-2xl">
       <PageHeader title="Profile" />
 
       <div className="mb-6 flex items-center gap-4 rounded-2xl bg-lilac-100 p-5">
-        <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-lilac-500 font-display text-3xl text-white">{(p.name || "B").slice(0, 1).toUpperCase()}</span>
+        <Pip size={64} bob={false} />
         <div>
           <p className="font-display text-2xl font-semibold">{p.name}</p>
           <p className="text-sm text-ink/70">Growing since {new Date(p.createdAt).toLocaleDateString(undefined, { month: "long", year: "numeric" })}</p>
@@ -92,22 +84,13 @@ export default function ProfilePage() {
           <Field label="Name" htmlFor="pf-name" error={nameError}>
             <Input id="pf-name" value={name} maxLength={40} onChange={(e) => setName(e.target.value)} />
           </Field>
-          <Field label="The big thing I'm working towards" htmlFor="pf-goal" optional>
-            <Input id="pf-goal" value={goal} maxLength={120} placeholder="e.g. Start freelancing" onChange={(e) => setGoal(e.target.value)} />
-          </Field>
-          <Button type="submit" size="sm" disabled={name === p.name && goal === p.mainGoal}>Save</Button>
+          <Button type="submit" size="sm" disabled={name === p.name}>Save</Button>
         </form>
-        <p className="mb-2 mt-6 text-sm font-bold">My focus areas</p>
-        <div className="flex flex-wrap gap-2">
-          {FOCUS_AREAS.map((f) => (
-            <Chip key={f.key} active={p.focusAreas.includes(f.key)} onClick={() => toggleFocus(f.key)}>{f.label}</Chip>
-          ))}
-        </div>
       </section>
 
       <section className="mb-6 rounded-2xl bg-white px-5 py-2 shadow-soft">
         <h2 className="pt-3 text-lg font-semibold">Reminders</h2>
-        <Row icon={p.remindersEnabled ? Bell : BellOff} title="Gentle reminders" desc="Nudges at the times you set on habits and goals.">
+        <Row icon={p.remindersEnabled ? Bell : BellOff} title="Gentle reminders" desc="One nudge a day when your cards are ready.">
           <Toggle checked={p.remindersEnabled} onChange={(v) => actions.updateProfile({ remindersEnabled: v })} label="Reminders" />
         </Row>
         {p.remindersEnabled && perm !== "granted" && perm !== "unsupported" && (
@@ -116,26 +99,12 @@ export default function ProfilePage() {
             {perm !== "denied" && <Button size="sm" onClick={askPermission}>Allow</Button>}
           </div>
         )}
-        {p.remindersEnabled && withReminders.length > 0 && (
-          <ul className="mb-3 divide-y divide-line rounded-2xl bg-cream px-3">
-            {withReminders.map((item) => {
-              const isHabit = "frequency" in item;
-              const label = isHabit ? item.name : `${item.emoji} ${item.title}`;
-              return (
-                <li key={item.id} className="flex items-center gap-3 py-2.5 text-sm">
-                  <span className="flex-1 truncate font-semibold">{label}</span>
-                  <span className="text-ink-soft">{formatTime(item.reminderTime)}</span>
-                  <Toggle
-                    checked={item.reminderOn}
-                    label={`Reminder for ${label}`}
-                    onChange={(v) => (isHabit ? actions.saveHabit({ ...item, reminderOn: v }) : actions.saveGoal({ ...item, reminderOn: v }))}
-                  />
-                </li>
-              );
-            })}
-          </ul>
+        {p.remindersEnabled && (
+          <div className="mb-3 flex items-center gap-3 py-2 text-sm">
+            <label htmlFor="rem-time" className="flex-1 font-semibold">Daily cards reminder</label>
+            <input id="rem-time" type="time" value={p.dailyReminderTime || "09:00"} onChange={(e) => actions.updateProfile({ dailyReminderTime: e.target.value || "09:00" })} className="rounded-xl border border-line bg-white px-3 py-2" />
+          </div>
         )}
-        {p.remindersEnabled && withReminders.length === 0 && <p className="mb-3 text-sm text-ink-soft">Add a reminder time to any habit or goal to see it here.</p>}
       </section>
 
       <section className="mb-6 rounded-2xl bg-white px-5 py-2 shadow-soft">
@@ -159,7 +128,7 @@ export default function ProfilePage() {
         <Row icon={Download} title="Export a backup" desc="Download everything as a JSON file.">
           <Button size="sm" variant="white" onClick={exportData}>Export</Button>
         </Row>
-        <Row icon={RotateCcw} title="Start over" desc="Clear habits, goals and history (incl. example data).">
+        <Row icon={RotateCcw} title="Start over" desc="Clear your programs, progress and garden.">
           <Button size="sm" variant="danger" onClick={() => setConfirmReset(true)}>Reset</Button>
         </Row>
       </section>
@@ -171,7 +140,7 @@ export default function ProfilePage() {
         onClose={() => setConfirmReset(false)}
         onConfirm={() => void actions.resetEverything()}
         title="Start fresh?"
-        message="This clears all your habits, goals, reflections and garden, then takes you back to the welcome screen. This can't be undone — maybe export a backup first?"
+        message="This clears all your programs, progress, reflections and garden, then takes you back to the welcome screen. This can't be undone — maybe export a backup first?"
         confirmLabel="Yes, start fresh"
       />
     </div>

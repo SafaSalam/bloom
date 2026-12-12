@@ -4,10 +4,10 @@ const config: CapacitorConfig = {
   appId: "app.bloom.habits",
   appName: "Bloom",
   webDir: "out",
-  backgroundColor: "#FAF8F5",
+  backgroundColor: "#FBF6EE",
   android: { allowMixedContent: false },
   plugins: {
-    SplashScreen: { launchShowDuration: 800, backgroundColor: "#FAF8F5", showSpinner: false },
+    SplashScreen: { launchShowDuration: 800, backgroundColor: "#FBF6EE", showSpinner: false },
     LocalNotifications: { iconColor: "#A99BD8" },
   },
 };

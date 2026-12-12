@@ -145,6 +145,7 @@ export function showUpDays(data: AppData): Set<string> {
   data.completions.forEach((c) => s.add(c.date));
   data.priorities.filter((p) => p.done).forEach((p) => s.add(p.date));
   data.reflections.forEach((r) => s.add(r.date));
+  (data.checks ?? []).forEach((c) => s.add(c.date));
   return s;
 }
 

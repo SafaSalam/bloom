@@ -30,6 +30,7 @@ export interface Profile {
   onboarded: boolean;
   remindersEnabled: boolean;
   gardenEnabled: boolean;
+  dailyReminderTime?: string | null; // HH:mm, when today's cards are ready
   createdAt: string;
 }
 
@@ -113,6 +114,35 @@ export interface GardenProgress {
   updatedAt: string;
 }
 
+export type Tint = "lilac" | "peach" | "sage" | "sky" | "butter";
+
+/** A day-by-day activity: exactly one task per day. */
+export interface Program {
+  id: string; // "lib:<key>" for built-ins, uuid for custom
+  title: string;
+  description: string;
+  icon: string;
+  tint: Tint;
+  tasks: string[]; // tasks[0] is day 1
+  createdAt: string;
+}
+
+export interface Enrollment {
+  id: string;
+  programId: string;
+  startDate: string; // day 1
+  status: "active" | "left";
+  createdAt: string;
+}
+
+export interface ProgramCheck {
+  id: string;
+  enrollmentId: string;
+  day: number;
+  date: string;
+  createdAt: string;
+}
+
 export interface AppData {
   profile: Profile | null;
   habits: Habit[];
@@ -122,6 +152,9 @@ export interface AppData {
   priorities: Priority[];
   reflections: Reflection[];
   garden: GardenProgress | null;
+  programs: Program[]; // custom programs only
+  enrollments: Enrollment[];
+  checks: ProgramCheck[];
 }
 
 export type TableName =
@@ -132,7 +165,10 @@ export type TableName =
   | "goal_milestones"
   | "daily_priorities"
   | "daily_reflections"
-  | "garden_progress";
+  | "garden_progress"
+  | "programs"
+  | "program_enrollments"
+  | "program_checks";
 
 export const EMPTY_DATA: AppData = {
   profile: null,
@@ -143,4 +179,7 @@ export const EMPTY_DATA: AppData = {
   priorities: [],
   reflections: [],
   garden: null,
+  programs: [],
+  enrollments: [],
+  checks: [],
 };

@@ -15,6 +15,8 @@ export function ScratchCard({
   onReveal,
   foil = "#DCD6F7",
   label = "Scratch to reveal",
+  accent = "#6A5ABD",
+  labelColor = "#4B3D96",
   children,
   className = "",
 }: {
@@ -22,6 +24,8 @@ export function ScratchCard({
   onReveal: () => void;
   foil?: string;
   label?: string;
+  accent?: string;
+  labelColor?: string;
   children: React.ReactNode;
   className?: string;
 }) {
@@ -71,7 +75,7 @@ export function ScratchCard({
     // the Bloom flower mark
     const small = height < 140;
     const k = small ? 0.8 : 1;
-    ctx.fillStyle = "#6A5ABD";
+    ctx.fillStyle = accent;
     for (let i = 0; i < 5; i++) {
       const ang = (i / 5) * Math.PI * 2 - Math.PI / 2;
       ctx.beginPath();
@@ -83,12 +87,12 @@ export function ScratchCard({
     ctx.arc(cx, cy, 5 * k, 0, Math.PI * 2);
     ctx.fill();
     // label
-    ctx.fillStyle = "#4B3D96";
+    ctx.fillStyle = labelColor;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.font = `700 13px "Manrope Variable", system-ui, sans-serif`;
     ctx.fillText(label, cx, cy + 34 * k);
-  }, [foil, label]);
+  }, [foil, label, accent, labelColor]);
 
   useEffect(() => {
     if (revealed) return;

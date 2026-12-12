@@ -26,22 +26,13 @@ export interface ReminderDriver {
 export function remindersFrom(data: AppData): ReminderItem[] {
   if (!data.profile?.remindersEnabled) return [];
   const items: ReminderItem[] = [];
-  for (const h of data.habits) {
-    if (h.paused || !h.reminderOn || !h.reminderTime) continue;
+  const active = (data.enrollments ?? []).filter((e) => e.status === "active").length;
+  if (active > 0) {
     items.push({
-      key: `habit:${h.id}`,
-      title: `Time for: ${h.name} 🌸`,
-      body: h.minVersion ? `Even the tiny version counts — ${h.minVersion.toLowerCase()}.` : "One small step at a time.",
-      time: h.reminderTime,
-    });
-  }
-  for (const g of data.goals) {
-    if (g.completedAt || !g.reminderOn || !g.reminderTime) continue;
-    items.push({
-      key: `goal:${g.id}`,
-      title: `${g.emoji} ${g.title}`,
-      body: "What's one small step you can take today?",
-      time: g.reminderTime,
+      key: "daily:cards",
+      title: "Your cards are ready",
+      body: active > 1 ? `Pip saved you ${active} cards to scratch today.` : "Pip saved you a card to scratch today.",
+      time: data.profile.dailyReminderTime || "09:00",
     });
   }
   return items;

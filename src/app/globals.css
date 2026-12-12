@@ -7,9 +7,9 @@
  * screens fall into the same restrained palette.
  */
 @theme {
-  --color-paper: #faf8f5;
+  --color-paper: #fbf6ee;
   --color-surface: #ffffff;
-  --color-sunken: #f3f0eb;
+  --color-sunken: #f4eee5;
   --color-line: #e7e2da;
   --color-ink: #26222f;
   --color-ink-soft: #5f5a6e;
@@ -26,7 +26,7 @@
   --color-blush-700: #94405f;
 
   /* legacy aliases */
-  --color-cream: #faf8f5;
+  --color-cream: #fbf6ee;
   --color-lavender: #efecfa;
   --color-lavender-soft: #f3f0eb;
   --color-pink: #f6dde6;

@@ -37,7 +37,7 @@ export default function GardenPage() {
 
   return (
     <div>
-      <PageHeader title="Your consistency garden" subtitle="Every habit you complete plants a flower. Nothing here ever wilts." />
+      <PageHeader title="Your consistency garden" subtitle="Every task you finish plants a flower. Nothing here ever wilts." />
 
       <GardenScene garden={g} />
 
@@ -52,7 +52,7 @@ export default function GardenPage() {
       <div className="mt-5 grid gap-3 sm:grid-cols-3">
         <div className="flex items-center gap-3 rounded-2xl bg-blush-100 p-4">
           <Flower size={30} hue={0} />
-          <div><p className="font-display text-2xl font-semibold leading-none">{g.flowers}</p><p className="text-sm text-ink-soft">flowers · 1 per habit done</p></div>
+          <div><p className="font-display text-2xl font-semibold leading-none">{g.flowers}</p><p className="text-sm text-ink-soft">flowers · 1 per task done</p></div>
         </div>
         <div className="flex items-center gap-3 rounded-2xl bg-sage-100 p-4">
           <Plant size={44} />

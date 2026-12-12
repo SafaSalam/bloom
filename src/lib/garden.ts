@@ -1,6 +1,14 @@
 import type { AppData, GardenProgress } from "./types";
 import { addDays, startOfWeek } from "./date";
 import { showUpDays } from "./stats";
+import { programById } from "./programs";
+
+function finishedPrograms(data: AppData) {
+  return (data.enrollments ?? []).filter((e) => {
+    const p = programById(data, e.programId);
+    return p && data.checks.filter((c) => c.enrollmentId === e.id).length >= p.tasks.length;
+  }).length;
+}
 
 export interface Decoration {
   key: string;
@@ -19,12 +27,12 @@ export interface GardenStats {
 }
 
 export const DECORATIONS: Decoration[] = [
-  { key: "watering-can", label: "Watering can", hint: "Complete your first habit", test: (s) => s.completions >= 1 },
+  { key: "watering-can", label: "Watering can", hint: "Finish your first task", test: (s) => s.completions >= 1 },
   { key: "butterfly", label: "Butterfly", hint: "Show up 3 days in a row", test: (s) => s.bestShowUpStreak >= 3 },
   { key: "lantern", label: "Little lantern", hint: "Write your first reflection", test: (s) => s.reflections >= 1 },
   { key: "birdhouse", label: "Birdhouse", hint: "Show up on 7 different days", test: (s) => s.showUpDays >= 7 },
-  { key: "bench", label: "Garden bench", hint: "Reach 3 milestones", test: (s) => s.milestonesDone >= 3 },
-  { key: "pond", label: "Tiny pond", hint: "Complete 50 habits", test: (s) => s.completions >= 50 },
+  { key: "bench", label: "Garden bench", hint: "Finish a whole program", test: (s) => s.milestonesDone >= 3 },
+  { key: "pond", label: "Tiny pond", hint: "Finish 50 tasks", test: (s) => s.completions >= 50 },
   { key: "rainbow", label: "Rainbow", hint: "Show up on 21 different days", test: (s) => s.showUpDays >= 21 },
   { key: "sun", label: "Golden sun", hint: "Show up 14 days in a row", test: (s) => s.bestShowUpStreak >= 14 },
 ];
@@ -48,10 +56,10 @@ export function gardenStats(data: AppData): GardenStats {
   }
   const goodWeeks = [...weeks.values()].filter((n) => n >= 4).length;
   return {
-    completions: data.completions.length,
+    completions: data.completions.length + (data.checks?.length ?? 0),
     showUpDays: days.size,
     goodWeeks,
-    milestonesDone: data.milestones.filter((m) => m.done).length,
+    milestonesDone: data.milestones.filter((m) => m.done).length + finishedPrograms(data) * 3,
     reflections: data.reflections.length,
     bestShowUpStreak: best,
   };

@@ -2,13 +2,12 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type {
-  AppData, Completion, FocusArea, Goal, Habit, Milestone, Priority, Profile, Reflection, TableName,
+  AppData, Completion, Enrollment, FocusArea, Goal, Habit, Milestone, Priority, Profile, Program, ProgramCheck, Reflection, TableName,
 } from "./types";
 import { EMPTY_DATA } from "./types";
 import { cloudPersistence, localPersistence, readLocal, type Persistence } from "./persistence";
 import { getSupabase, supabaseConfigured } from "./supabase";
 import { nowIso, todayKey, uid } from "./date";
-import { buildSampleData, habitFromTemplate, makeGoal, type HabitTemplate } from "./sample";
 import { computeGarden, DECORATIONS, gardenChanged } from "./garden";
 import { reminderDriver, remindersFrom } from "./reminders";
 
@@ -236,39 +235,25 @@ function useStoreValue() {
     const profileId = () => ownerIdRef.current;
 
     return {
-      completeOnboarding(input: {
-        name: string;
-        focusAreas: FocusArea[];
-        mainGoal: string;
-        templates: HabitTemplate[];
-        withSample: boolean;
-      }) {
+      completeOnboarding(input: { name: string; focusAreas?: FocusArea[]; programIds: string[]; reminderTime?: string | null }) {
         const profile: Profile = {
           id: profileId(),
           name: input.name.trim(),
-          focusAreas: input.focusAreas,
-          mainGoal: input.mainGoal.trim(),
+          focusAreas: input.focusAreas ?? [],
+          mainGoal: "",
           onboarded: true,
           remindersEnabled: true,
           gardenEnabled: true,
+          dailyReminderTime: input.reminderTime ?? "09:00",
           createdAt: dataRef.current.profile?.createdAt ?? nowIso(),
         };
-        let next: AppData = { ...EMPTY_DATA, profile };
-        next.habits = input.templates.map((t, i) => habitFromTemplate(t, i));
-        if (input.mainGoal.trim()) {
-          const lower = input.mainGoal.toLowerCase();
-          const cat = lower.includes("freelanc") || lower.includes("career") || lower.includes("portfolio") ? "career"
-            : lower.includes("business") ? "business"
-            : lower.includes("learn") || lower.includes("skill") ? "learning"
-            : lower.includes("fitness") ? "health" : "personal";
-          const emoji = { career: "💻", business: "🚀", learning: "📚", health: "💪", personal: "🌱" }[cat];
-          const { goal, milestones } = makeGoal(input.mainGoal.trim(), cat, emoji);
-          next.goals = [goal];
-          next.milestones = milestones;
-          const linked = next.habits.find((h) => h.category === cat);
-          if (linked) linked.goalId = goal.id;
-        }
-        if (input.withSample) next = buildSampleData(next);
+        const start = todayKey();
+        const next: AppData = {
+          ...EMPTY_DATA,
+          profile,
+          programs: dataRef.current.programs,
+          enrollments: input.programIds.map((programId) => ({ id: uid(), programId, startDate: start, status: "active" as const, createdAt: nowIso() })),
+        };
         next.garden = { ...computeGarden(next, null, profileId()), seen: [], updatedAt: nowIso() };
         dataRef.current = next;
         setData(next);
@@ -450,6 +435,56 @@ function useStoreValue() {
       },
       deleteReflection(id: string) {
         mutate((d) => ({ next: { ...d, reflections: d.reflections.filter((r) => r.id !== id) }, ops: [{ type: "remove", table: "daily_reflections", id }] }));
+      },
+
+      /* programs */
+      joinProgram(programId: string, startDate: string) {
+        const e: Enrollment = { id: uid(), programId, startDate, status: "active", createdAt: nowIso() };
+        mutate((d) => ({ next: { ...d, enrollments: [...d.enrollments, e] }, ops: [{ type: "upsert", table: "program_enrollments", row: row(e) }] }));
+        return e;
+      },
+      leaveProgram(enrollmentId: string) {
+        mutate((d) => {
+          const e = d.enrollments.find((x) => x.id === enrollmentId);
+          if (!e) return { next: d, ops: [] };
+          const left: Enrollment = { ...e, status: "left" };
+          return { next: { ...d, enrollments: d.enrollments.map((x) => (x.id === e.id ? left : x)) }, ops: [{ type: "upsert", table: "program_enrollments", row: row(left) }] };
+        });
+      },
+      /** Returns true when the day is now done. */
+      toggleCheck(enrollmentId: string, day: number, date: string) {
+        let nowDone = false;
+        mutate((d) => {
+          const existing = d.checks.find((c) => c.enrollmentId === enrollmentId && c.day === day);
+          if (existing) {
+            return { next: { ...d, checks: d.checks.filter((c) => c.id !== existing.id) }, ops: [{ type: "remove", table: "program_checks", id: existing.id }] };
+          }
+          nowDone = true;
+          const c: ProgramCheck = { id: uid(), enrollmentId, day, date, createdAt: nowIso() };
+          return { next: { ...d, checks: [...d.checks, c] }, ops: [{ type: "upsert", table: "program_checks", row: row(c) }] };
+        });
+        return nowDone;
+      },
+      saveProgram(input: Omit<Program, "id" | "createdAt"> & { id?: string }) {
+        let saved: Program | null = null;
+        mutate((d) => {
+          const existing = input.id ? d.programs.find((x) => x.id === input.id) : undefined;
+          const prog: Program = existing ? { ...existing, ...input, id: existing.id } : { ...input, id: uid(), createdAt: nowIso() };
+          saved = prog;
+          const programs = existing ? d.programs.map((x) => (x.id === prog.id ? prog : x)) : [...d.programs, prog];
+          return { next: { ...d, programs }, ops: [{ type: "upsert", table: "programs", row: row(prog) }] };
+        });
+        return saved as unknown as Program;
+      },
+      deleteProgram(id: string) {
+        mutate((d) => {
+          const gone = d.enrollments.filter((e) => e.programId === id);
+          const goneIds = new Set(gone.map((e) => e.id));
+          return {
+            next: { ...d, programs: d.programs.filter((p) => p.id !== id), enrollments: d.enrollments.filter((e) => !goneIds.has(e.id)), checks: d.checks.filter((c) => !goneIds.has(c.enrollmentId)) },
+            ops: [...gone.map((e) => ({ type: "remove" as const, table: "program_enrollments" as const, id: e.id })), { type: "remove", table: "programs", id }],
+          };
+        });
       },
 
       /* garden */

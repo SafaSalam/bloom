@@ -24,6 +24,9 @@ export const TABLE_KEYS: Record<TableName, keyof AppData> = {
   daily_priorities: "priorities",
   daily_reflections: "reflections",
   garden_progress: "garden",
+  programs: "programs",
+  program_enrollments: "enrollments",
+  program_checks: "checks",
 };
 
 /* ------------------------------------------------------------------ */
@@ -122,6 +125,11 @@ export function cloudPersistence(userId: string): Persistence {
       const results = await Promise.all(tables.map((t) => sb.from(t).select("*")));
       const data: AppData = { ...EMPTY_DATA };
       results.forEach((res, i) => {
+        // Program tables arrive with migration 0002; tolerate a database that hasn't run it yet.
+        if (res.error && tables[i].startsWith("program")) {
+          console.warn(`Bloom: table ${tables[i]} unavailable, run supabase/migrations/0002_programs.sql`);
+          return;
+        }
         check(res.error);
         const key = TABLE_KEYS[tables[i]];
         const rows = (res.data ?? []).map((r) => fromRow<Record<string, unknown>>(r));
@@ -146,6 +154,7 @@ export function cloudPersistence(userId: string): Persistence {
       const order: TableName[] = [
         "profiles", "goals", "habits", "habit_completions", "goal_milestones",
         "daily_priorities", "daily_reflections", "garden_progress",
+        "programs", "program_enrollments", "program_checks",
       ];
       for (const t of order) {
         const key = TABLE_KEYS[t];
@@ -161,7 +170,7 @@ export function cloudPersistence(userId: string): Persistence {
     },
     async clear() {
       // children first; cascades handle the rest
-      for (const t of ["habit_completions", "goal_milestones", "habits", "goals", "daily_priorities", "daily_reflections", "garden_progress"] as TableName[]) {
+      for (const t of ["program_checks", "program_enrollments", "programs", "habit_completions", "goal_milestones", "habits", "goals", "daily_priorities", "daily_reflections", "garden_progress"] as TableName[]) {
         const { error } = await sb.from(t).delete().eq("user_id", userId);
         check(error);
       }

@@ -101,7 +101,7 @@ export function GardenScene({ garden, compact = false, className }: { garden: Ga
       </div>
 
       {garden.flowers === 0 && (
-        <p className="absolute inset-x-0 top-1/2 text-center font-display text-ink-soft">Your first flower is one habit away 🌱</p>
+        <p className="absolute inset-x-0 top-1/2 text-center font-display text-ink-soft">Your first flower is one task away</p>
       )}
     </div>
   );
