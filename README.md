@@ -1,5 +1,13 @@
 # Waddle 🐧
 
+[![Android APK](https://img.shields.io/badge/Android%20APK-2EA44F)](https://github.com/SafaSalam/bloom/releases/latest)
+![Next.js](https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?logo=tailwindcss&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?logo=supabase&logoColor=white)
+![Capacitor](https://img.shields.io/badge/Capacitor-119EFF?logo=capacitor&logoColor=white)
+
 > Small steps, little by little, you're becoming who you want to be.
 
 A cute, pastel, mobile-first habit & personal growth companion: daily habits with
